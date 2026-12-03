@@ -1,21 +1,77 @@
 <!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nüsse-Challenge</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="theme-color" content="#211439"><style>
 *{box-sizing:border-box} :root{--ink:#fff8ee;--muted:#c5b9e5;--lime:#d8ff54;--purple:#a78bfa}body{margin:0;background:radial-gradient(ellipse at 90% 0,#6336a0 0,transparent 40%),radial-gradient(ellipse at 0 45%,#3b236b 0,transparent 50%),#170f30;color:var(--ink);font:16px system-ui,sans-serif;min-height:100vh}main{max-width:760px;margin:auto;padding:24px 16px 40px}header{padding:12px 0 18px;position:relative}header:after{content:'🥜';position:absolute;right:8px;top:8px;font-size:64px;transform:rotate(15deg);filter:drop-shadow(0 8px 0 #0003)}.eyebrow{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--lime)}h1{font-size:clamp(32px,8vw,56px);line-height:.95;letter-spacing:-2px;margin:10px 0;font-weight:1000;text-transform:uppercase;text-shadow:3px 4px #7a42d2}small{color:var(--muted)}.card{background:#2a1c4b;border:1px solid #ffffff20;border-radius:26px;padding:22px;margin:14px 0;box-shadow:0 8px 0 #0e09255e}.balance{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#ffc44d,#ff8a56);color:#361e31;transform:rotate(-1deg);border:2px solid #ffda89}.balance small{color:#63374b;font-weight:700}.balance strong{font-size:clamp(32px,8vw,52px);font-weight:1000;letter-spacing:-2px}.timer{text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#51328c,#2a1c4b 70%)}.timer:before{content:'✦';position:absolute;top:16px;left:20px;color:#ffcf56;font-size:25px}.timer:after{content:'✧';position:absolute;top:28px;right:20px;color:#c4aaff;font-size:25px}.clock{font-size:clamp(66px,16vw,108px);font-weight:1000;font-variant-numeric:tabular-nums;letter-spacing:-5px;margin:8px 0;color:var(--lime);line-height:1.15;text-shadow:0 5px #0004}.track{height:23px;background:#ffffff;border:2px solid #ffffff18;border-radius:30px;overflow:hidden}.bar{height:100%;background:repeating-linear-gradient(125deg,#d8ff54 0 14px,#b3ec45 14px 28px);border-radius:20px;transition:width .3s linear;box-shadow:none}button{border:0;border-radius:16px;padding:16px 24px;background:var(--lime);color:#221637;font:inherit;font-weight:950;cursor:pointer;box-shadow:0 5px 0 #81a92e;transition:transform .12s}button:active:not(:disabled){transform:translateY(4px);box-shadow:none}button:disabled{opacity:.55;cursor:default;box-shadow:none}.secondary{background:#49356e;color:#fff;box-shadow:0 4px 0 #1c1234}.controls{display:grid;gap:8px;margin-top:18px}.controls button{width:100%;font-size:21px}.controls #retroAction{font-size:16px}.timer.paused .clock{color:#ffca64}.timer.finished{background:linear-gradient(145deg,#14664a,#234c43)}.timer.finished .clock{color:#d8ff54}table{border-collapse:separate;border-spacing:0 7px;width:100%;font-size:14px}td,th{padding:13px 9px;text-align:left}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}td{background:#38275c}td:first-child{border-radius:12px 0 0 12px;font-weight:700}td:last-child{border-radius:0 12px 12px 0;font-weight:900}td:last-child,th:last-child{text-align:right}tr.done td{background:#225f45;color:#dcffb5}tr.today:not(.done) td{background:#62429a;color:white}#more{width:100%;margin-top:15px}#status{min-height:24px;margin-top:13px;font-weight:800;color:#f6e7ff}.mini{font-size:12px;color:var(--muted);line-height:1.5}.tag{display:inline-block;border-radius:20px;background:#ffffff13;padding:6px 13px;font-size:12px;font-weight:800;color:#e5d7ff}.goal{margin:10px 0 0;color:#c8b6ec;font-size:12px;letter-spacing:1px;font-weight:800}.confetti{position:fixed;top:-30px;z-index:10;pointer-events:none;animation:fall 2.3s ease-in forwards}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(650deg);opacity:.2}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}@media(max-width:380px){.card{padding:16px}header:after{font-size:45px}td,th{padding:12px 6px}}
-#reminder{background:#ffb84f;color:#291635;border-radius:18px;padding:15px;margin:14px 0;font-weight:850}#reminder[hidden],#badge[hidden]{display:none}#badge{display:inline-grid;place-items:center;background:#ef3457;color:white;border-radius:50%;width:26px;height:26px;margin-left:8px;vertical-align:middle}#notify{width:100%;margin:8px 0;font-size:14px}.plan-row td{border-radius:0 0 12px 12px!important;text-align:left!important;padding:8px 12px 14px}.plan-label{font-size:12px;color:#e2d5ff;font-weight:800;margin-bottom:6px}.plan-item{display:flex;align-items:center;gap:8px;margin:6px 0}.plan-item span{color:#d8ff54;font-size:20px}.plan-item input{flex:1;min-width:0;width:100%;padding:9px 10px;border:1px solid #ffffff40;border-radius:9px;background:#211439;color:white;font:16px system-ui}.plan-item input::placeholder{color:#b5a7ce}.plan-add,.plan-delete{box-shadow:none;padding:7px 10px;border-radius:9px;font-size:12px;background:#ffffff17;color:#fff}.plan-delete{font-size:18px;line-height:1}.plan-add{margin-top:5px}.track{border:3px solid #000}.timer[hidden],#startNotice[hidden]{display:none}#privateApp[hidden],#accountInfo[hidden],#loginForm[hidden]{display:none}#loginForm{display:grid;gap:12px}#loginForm input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff55;background:#211439;color:white;font:16px system-ui}#accountInfo{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}#cloudStatus{font-size:13px;color:#d8ff54}.history{margin-top:12px;text-align:left}.history ol{margin:6px 0 0;padding:0;list-style:none}.history li{display:flex;gap:12px;margin:4px 0}.history time{font-variant-numeric:tabular-nums}.history-toggle{background:none;color:inherit;box-shadow:none;padding:4px 0;border-radius:4px;text-align:left;font:inherit;text-decoration:underline}tr[data-history-day]{cursor:pointer}.history-editor{max-width:calc(100% - 2rem);width:24rem;border:0;border-radius:1rem;padding:1.25rem}.history-editor::backdrop{background:#0008}.history-editor input{display:block;margin:.5rem 0 1rem}.history-editor{max-height:90vh}.history-editor fieldset{margin:0 0 .75rem;padding:.55rem;border:1px solid #aaa;border-radius:.5rem}.history-editor #addPause{margin-bottom:.75rem}.history-editor small{display:block}.history-editor #roundEditError{color:#a40000}
-.history-editor menu{display:flex;gap:.5rem;justify-content:flex-end;padding:0;margin-bottom:0}
+#reminder{background:#ffb84f;color:#291635;border-radius:18px;padding:15px;margin:14px 0;font-weight:850}#reminder[hidden],#badge[hidden]{display:none}#badge{display:inline-grid;place-items:center;background:#ef3457;color:white;border-radius:50%;width:26px;height:26px;margin-left:8px;vertical-align:middle}#notify{width:100%;margin:8px 0;font-size:14px}.plan-row td{border-radius:0 0 12px 12px!important;text-align:left!important;padding:8px 12px 14px}.plan-label{font-size:12px;color:#e2d5ff;font-weight:800;margin-bottom:6px}.plan-item{display:flex;align-items:center;gap:8px;margin:6px 0}.plan-item span{color:#d8ff54;font-size:20px}.plan-item input{flex:1;min-width:0;width:100%;padding:9px 10px;border:1px solid #ffffff40;border-radius:9px;background:#211439;color:white;font:16px system-ui}.plan-item input::placeholder{color:#b5a7ce}.plan-add,.plan-delete{box-shadow:none;padding:7px 10px;border-radius:9px;font-size:12px;background:#ffffff17;color:#fff}.plan-delete{font-size:18px;line-height:1}.plan-add{margin-top:5px}.track{border:3px solid #000}.timer[hidden],#startNotice[hidden]{display:none}#privateApp[hidden],#accountInfo[hidden],#loginForm[hidden]{display:none}#loginForm{display:grid;gap:12px}#loginForm input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff55;background:#211439;color:white;font:16px system-ui}#accountInfo{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}#cloudStatus{font-size:13px;color:#d8ff54}.history{margin-top:12px;text-align:left}.history ol{margin:6px 0 0;padding:0;list-style:none}.history li{display:flex;gap:12px;margin:4px 0}.history time{font-variant-numeric:tabular-nums}.history-toggle{background:none;color:inherit;box-shadow:none;padding:4px 0;border-radius:4px;text-align:left;font:inherit;text-decoration:underline}tr[data-history-day]{cursor:pointer}.history-editor{
+  width:min(35rem,calc(100% - 1.5rem));max-width:none;max-height:none;
+  padding:0;border:1px solid #ddd2f3;border-radius:1.25rem;
+  background:#fbf9ff;color:#261a3a;box-shadow:0 16px 64px #150c2b66;
+}
+.history-editor::backdrop{background:#170f30b8}
+.history-editor form{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  max-height:calc(100vh - 1.5rem);max-height:calc(100dvh - 1.5rem);
+  margin:0;
+}
+.editor-header,.editor-content,.editor-actions{padding:1rem 1.25rem}
+.editor-header{border-bottom:1px solid #e8dff5}
+.editor-header h2{margin:0;font-size:1.35rem}
+.editor-header p{margin:.25rem 0 0;color:#655577;font-size:.9rem}
+.editor-content{overflow:auto;overscroll-behavior:contain}
+.editor-content h3{margin:0;font-size:1rem}
+.editor-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(6rem,9rem);align-items:center;gap:.75rem;
+  padding:.65rem .75rem;border:1px solid #d9c7f1;border-radius:.75rem;background:#f1eafa;font-weight:750}
+.history-editor input[type=time]{
+  display:block;-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-width:0;
+  min-height:44px;margin:0;padding:.45rem .55rem;border:1px solid #cebfdf;border-radius:.5rem;
+  background:#fff;color:#261a3a;font:inherit;font-size:16px;text-align:start;
+}
+.history-editor input[type=time]::-webkit-date-and-time-value{text-align:start}
+.editor-pauses{margin-top:1.25rem}
+.editor-pauses p,.editor-bonus{margin:.3rem 0 .7rem;color:#655577;font-size:.875rem}
+.editor-pause{
+  min-width:0;margin:0 0 .65rem;padding:.6rem .7rem .7rem;border:1px solid #e8dff5;border-radius:.75rem;background:#fff;
+}
+.editor-pause legend{padding:0 .25rem;color:#655577;font-size:.82rem;font-weight:750}
+.editor-pause-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.editor-pause-fields label{display:grid;gap:.25rem;min-width:0;font-size:.85rem;font-weight:650}
+.history-editor button{
+  min-height:44px;border:1px solid transparent;border-radius:.6rem;padding:.45rem .75rem;
+  box-shadow:none;background:transparent;color:#4d2a77;font-size:.9rem;font-weight:750;
+}
+.history-editor .editor-remove{display:block;margin:.2rem 0 -.45rem auto;padding-inline:.35rem}
+.history-editor #addPause{width:100%;border:1px dashed #ad94ce;background:#f9f5ff}
+.history-editor #roundEditError{margin:.75rem 0 0;padding:.65rem;border-radius:.5rem;background:#fbe6ea;color:#8a2032;font-size:.875rem}
+.editor-bonus{margin:.75rem 0 0}
+.editor-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:.65rem;border-top:1px solid #e8dff5;background:#fbf9ff;
+  padding-bottom:max(1rem,env(safe-area-inset-bottom));
+}
+.history-editor .editor-save{background:#d8ff54;color:#22261a}
+.history-editor #historyEditCancel{border-color:#d7c8e8}
+.history-editor :focus-visible{outline:2px solid #6636a0;outline-offset:2px}
+@media(max-width:360px){.editor-header,.editor-content,.editor-actions{padding-inline:.85rem}}
 </style><main><section class="card" id="account"><h2>🔐 Dein persönliches Konto</h2><p class="mini">Wer deinen Usernamen kennt, kann deine Daten öffnen und ändern. Wähle einen individuellen Fantasienamen.</p><form id="loginForm"><input id="accessCode" placeholder="Dein Username" minlength="3" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit">Los geht’s!</button></form><div id="accountInfo" hidden><span id="accountMail"></span><button id="logout" class="secondary">Abmelden</button></div><p id="cloudStatus" aria-live="polite"></p></section><div id="privateApp" hidden><header><div class="eyebrow">⚡ DEINE DAILY CHALLENGE<span id="badge" hidden>1</span></div><h1>Nüsse<br>Challenge!</h1><span class="tag">120 Min. Fokus · Bonusnüsse · Freitag frei 😎</span></header><div id="reminder" role="alert" hidden>🔔 Denk daran! Deine 120-Minuten-Challenge wartet auf dich. 🥜</div><button id="notify" class="secondary">🔔 Erinnerungen aktivieren</button><section class="card balance"><div><b>🏆 Dein Nüsse-Konto</b><br><small id="completed"></small></div><strong id="balance">0 🥜</strong></section><section class="card" id="startNotice" hidden style="text-align:center"><h2>🚀 Start am Samstag</h2><p>28. November 2026 · Deine erste Mission wartet!</p></section><section class="card timer"><span class="tag" id="date"></span><div class="goal">DEINE MISSION · 120 MINUTEN</div><div class="clock" id="clock">120:00</div><div class="track" role="progressbar" aria-label="Verbleibende Zeit" aria-valuemin="0" aria-valuemax="7200"><div class="bar" id="bar"></div></div><div id="status" aria-live="polite"></div><div class="controls"><button id="action">Start</button><button id="resetBonus" type="button" hidden>Bonus zurücksetzen</button><button id="editToday" type="button" hidden>Lernzeiten bearbeiten</button></div><div class="history" id="timerHistory" hidden></div></section><section class="card"><h2 style="margin:0 0 12px;font-size:20px">🚀 Deine Challenge-Reise</h2><table><thead><tr><th>Datum</th><th>Status</th><th>Nüsse</th></tr></thead><tbody id="rows"></tbody></table><button class="secondary" id="more">Weitere Tage anzeigen</button></section><p class="mini">Deine Lernfortschritte werden in deinem persönlichen Konto gespeichert. Der Countdown läuft auch bei geschlossenem Fenster weiter, sofern er nicht pausiert wurde.</p></div></main><dialog id="historyEditor" class="history-editor" aria-labelledby="historyEditTitle">
   <form id="historyEditForm">
-    <h2 id="historyEditTitle">Lernzeiten bearbeiten</h2>
-    <p id="historyEditEvent"></p>
-    <label for="historyEditTime">Lernstart (Schweizer Zeit)</label>
-    <input id="historyEditTime" type="time" step="1" required>
-    <div id="pauseRows"></div>
-    <button id="addPause" type="button">Pause hinzufügen</button>
-    <p id="roundEditError" role="alert" hidden></p>
-    <small>Wenn du die Lernzeiten änderst, verfallen die Bonuszeit und die Bonusnüsse dieses Tages.</small>
-    <menu>
+    <div class="editor-header">
+      <h2 id="historyEditTitle">Lernzeiten bearbeiten</h2>
+      <p id="historyEditEvent"></p>
+    </div>
+    <div class="editor-content">
+      <label class="editor-start">Lernstart
+        <input id="historyEditTime" type="time" step="1" required>
+      </label>
+      <section class="editor-pauses" aria-labelledby="pauseHeading">
+        <h3 id="pauseHeading">Pausen</h3>
+        <p id="pauseHint" hidden>Wenn du noch pausierst, lass das Ende leer.</p>
+        <div id="pauseRows"></div>
+        <button id="addPause" type="button">＋ Pause hinzufügen</button>
+      </section>
+      <p id="roundEditError" role="alert" hidden></p>
+      <p class="editor-bonus" id="bonusEditNote" hidden>Beim Ändern der Lernzeiten verfallen Bonuszeit und Bonusnüsse dieses Tages.</p>
+    </div>
+    <div class="editor-actions">
       <button id="historyEditCancel" type="button">Abbrechen</button>
-      <button type="submit">Speichern</button>
-    </menu>
+      <button type="submit" class="editor-save">Speichern</button>
+    </div>
   </form>
 </dialog>
 <script>
@@ -100,16 +156,32 @@ function scheduleSignature({start,pauses}){
   const seconds=at=>at==null?null:Math.floor(at/1000);
   return JSON.stringify([seconds(start),pauses.map(pause=>[seconds(pause.start),seconds(pause.end)])]);
 }
+function numberPauses(){
+  $('pauseHint').hidden=!pauseRows.children.length;
+  Array.from(pauseRows.children).forEach((row,index)=>{
+    const name='Pause '+(index+1);
+    row.querySelector('legend').textContent=name;
+    row.querySelector('button').setAttribute('aria-label',name+' entfernen');
+  });
+}
 function addPauseRow(pause={}){
   const row=document.createElement('fieldset');
-  row.innerHTML='<label>Pausenbeginn <input type="time" step="1" data-pause-start required></label>'+
-    '<label>Weitergelernt um <input type="time" step="1" data-pause-end></label>'+
-    '<button type="button">Pause entfernen</button>';
+  row.className='editor-pause';
+  row.innerHTML='<legend></legend><div class="editor-pause-fields">'+
+    '<label>Beginn <input type="time" step="1" data-pause-start required></label>'+
+    '<label>Ende <input type="time" step="1" data-pause-end aria-describedby="pauseHint"></label></div>'+
+    '<button type="button" class="editor-remove">Entfernen</button>';
   const start=row.querySelector('[data-pause-start]');
   const end=row.querySelector('[data-pause-end]');
   start.value=pause.start===undefined?'':historyTime.format(pause.start);
   end.value=pause.end===undefined?'':historyTime.format(pause.end);
-  row.querySelector('button').onclick=()=>{row.remove();showEditError('');$('addPause').focus()};
+  row.querySelector('button').onclick=()=>{
+    const next=row.nextElementSibling?.querySelector('[data-pause-start]');
+    row.remove();
+    numberPauses();
+    showEditError('');
+    (next??$('addPause')).focus();
+  };
   pauseRows.append(row);
   return start;
 }
@@ -124,20 +196,28 @@ function openSchedule(dayKey,trigger){
   editTrigger=trigger;
   const current=schedule(data[dayKey]);
   originalSchedule=scheduleSignature(current);
-  $('historyEditEvent').textContent=fmt(dayKey)+' · Lass bei einer laufenden Pause «Weitergelernt um» leer.';
+  $('historyEditEvent').textContent=fmt(dayKey)+' · Schweizer Zeit';
+  $('bonusEditNote').hidden=!hasBonus(data[dayKey]);
   historyEditTime.value=current.start!==undefined?historyTime.format(current.start):
     dayKey===key(new Date(now))?historyTime.format(now):'';
   pauseRows.replaceChildren();
   current.pauses.forEach(addPauseRow);
+  numberPauses();
   showEditError('');
+  const content=historyEditor.querySelector('.editor-content');
   historyEditor.showModal();
+  content.scrollTop=0;
 }
 $('editToday').onclick=event=>openSchedule(key(new Date()),event.currentTarget);
 document.addEventListener('click',event=>{
   const button=event.target.closest('[data-edit-round]');
   if(button)openSchedule(button.dataset.editRound,button);
 });
-$('addPause').onclick=()=>addPauseRow().focus();
+$('addPause').onclick=()=>{
+  const start=addPauseRow();
+  numberPauses();
+  start.focus();
+};
 $('historyEditCancel').onclick=()=>historyEditor.close();
 $('historyEditForm').oninput=()=>showEditError('');
 historyEditor.addEventListener('close',()=>{
