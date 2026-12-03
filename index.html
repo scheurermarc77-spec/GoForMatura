@@ -1,20 +1,17 @@
 <!doctype html><html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nüsse-Challenge</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="theme-color" content="#211439"><style>
 *{box-sizing:border-box} :root{--ink:#fff8ee;--muted:#c5b9e5;--lime:#d8ff54;--purple:#a78bfa}body{margin:0;background:radial-gradient(ellipse at 90% 0,#6336a0 0,transparent 40%),radial-gradient(ellipse at 0 45%,#3b236b 0,transparent 50%),#170f30;color:var(--ink);font:16px system-ui,sans-serif;min-height:100vh}main{max-width:760px;margin:auto;padding:24px 16px 40px}header{padding:12px 0 18px;position:relative}header:after{content:'🥜';position:absolute;right:8px;top:8px;font-size:64px;transform:rotate(15deg);filter:drop-shadow(0 8px 0 #0003)}.eyebrow{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--lime)}h1{font-size:clamp(32px,8vw,56px);line-height:.95;letter-spacing:-2px;margin:10px 0;font-weight:1000;text-transform:uppercase;text-shadow:3px 4px #7a42d2}small{color:var(--muted)}.card{background:#2a1c4b;border:1px solid #ffffff20;border-radius:26px;padding:22px;margin:14px 0;box-shadow:0 8px 0 #0e09255e}.balance{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#ffc44d,#ff8a56);color:#361e31;transform:rotate(-1deg);border:2px solid #ffda89}.balance small{color:#63374b;font-weight:700}.balance strong{font-size:clamp(32px,8vw,52px);font-weight:1000;letter-spacing:-2px}.timer{text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#51328c,#2a1c4b 70%)}.timer:before{content:'✦';position:absolute;top:16px;left:20px;color:#ffcf56;font-size:25px}.timer:after{content:'✧';position:absolute;top:28px;right:20px;color:#c4aaff;font-size:25px}.clock{font-size:clamp(66px,16vw,108px);font-weight:1000;font-variant-numeric:tabular-nums;letter-spacing:-5px;margin:8px 0;color:var(--lime);line-height:1.15;text-shadow:0 5px #0004}.track{height:23px;background:#ffffff;border:2px solid #ffffff18;border-radius:30px;overflow:hidden}.bar{height:100%;background:repeating-linear-gradient(125deg,#d8ff54 0 14px,#b3ec45 14px 28px);border-radius:20px;transition:width .3s linear;box-shadow:none}button{border:0;border-radius:16px;padding:16px 24px;background:var(--lime);color:#221637;font:inherit;font-weight:950;cursor:pointer;box-shadow:0 5px 0 #81a92e;transition:transform .12s}button:active:not(:disabled){transform:translateY(4px);box-shadow:none}button:disabled{opacity:.55;cursor:default;box-shadow:none}.secondary{background:#49356e;color:#fff;box-shadow:0 4px 0 #1c1234}.controls{display:grid;gap:8px;margin-top:18px}.controls button{width:100%;font-size:21px}.controls #retroAction{font-size:16px}.timer.paused .clock{color:#ffca64}.timer.finished{background:linear-gradient(145deg,#14664a,#234c43)}.timer.finished .clock{color:#d8ff54}table{border-collapse:separate;border-spacing:0 7px;width:100%;font-size:14px}td,th{padding:13px 9px;text-align:left}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}td{background:#38275c}td:first-child{border-radius:12px 0 0 12px;font-weight:700}td:last-child{border-radius:0 12px 12px 0;font-weight:900}td:last-child,th:last-child{text-align:right}tr.done td{background:#225f45;color:#dcffb5}tr.today:not(.done) td{background:#62429a;color:white}#more{width:100%;margin-top:15px}#status{min-height:24px;margin-top:13px;font-weight:800;color:#f6e7ff}.mini{font-size:12px;color:var(--muted);line-height:1.5}.tag{display:inline-block;border-radius:20px;background:#ffffff13;padding:6px 13px;font-size:12px;font-weight:800;color:#e5d7ff}.goal{margin:10px 0 0;color:#c8b6ec;font-size:12px;letter-spacing:1px;font-weight:800}.confetti{position:fixed;top:-30px;z-index:10;pointer-events:none;animation:fall 2.3s ease-in forwards}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(650deg);opacity:.2}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}@media(max-width:380px){.card{padding:16px}header:after{font-size:45px}td,th{padding:12px 6px}}
-#reminder{background:#ffb84f;color:#291635;border-radius:18px;padding:15px;margin:14px 0;font-weight:850}#reminder[hidden],#badge[hidden]{display:none}#badge{display:inline-grid;place-items:center;background:#ef3457;color:white;border-radius:50%;width:26px;height:26px;margin-left:8px;vertical-align:middle}#notify{width:100%;margin:8px 0;font-size:14px}.plan-row td{border-radius:0 0 12px 12px!important;text-align:left!important;padding:8px 12px 14px}.plan-label{font-size:12px;color:#e2d5ff;font-weight:800;margin-bottom:6px}.plan-item{display:flex;align-items:center;gap:8px;margin:6px 0}.plan-item span{color:#d8ff54;font-size:20px}.plan-item input{flex:1;min-width:0;width:100%;padding:9px 10px;border:1px solid #ffffff40;border-radius:9px;background:#211439;color:white;font:16px system-ui}.plan-item input::placeholder{color:#b5a7ce}.plan-add,.plan-delete{box-shadow:none;padding:7px 10px;border-radius:9px;font-size:12px;background:#ffffff17;color:#fff}.plan-delete{font-size:18px;line-height:1}.plan-add{margin-top:5px}.track{border:3px solid #000}.timer[hidden],#startNotice[hidden]{display:none}#privateApp[hidden],#accountInfo[hidden],#loginForm[hidden]{display:none}#loginForm{display:grid;gap:12px}#loginForm input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff55;background:#211439;color:white;font:16px system-ui}#accountInfo{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}#cloudStatus{font-size:13px;color:#d8ff54}.history{margin-top:12px;text-align:left}.history ol{margin:6px 0 0;padding:0;list-style:none}.history li{display:flex;gap:12px;margin:4px 0}.history time{font-variant-numeric:tabular-nums}.history-toggle{background:none;color:inherit;box-shadow:none;padding:4px 0;border-radius:4px;text-align:left;font:inherit;text-decoration:underline}tr[data-history-day]{cursor:pointer}.history-editor{max-width:calc(100% - 2rem);width:24rem;border:0;border-radius:1rem;padding:1.25rem}.history-editor::backdrop{background:#0008}.history-editor input{display:block;margin:.5rem 0 1rem}.history-editor #restartRound{display:inline;margin:0}.history-editor #restartRoundGroup small{display:block;margin:.35rem 0 1rem}.history-editor menu{display:flex;gap:.5rem;justify-content:flex-end;padding:0;margin-bottom:0}
-</style><main><section class="card" id="account"><h2>🔐 Dein persönliches Konto</h2><p class="mini">Wer deinen Usernamen kennt, kann deine Daten öffnen und ändern. Wähle einen individuellen Fantasienamen.</p><form id="loginForm"><input id="accessCode" placeholder="Dein Username" minlength="3" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit">Los geht’s!</button></form><div id="accountInfo" hidden><span id="accountMail"></span><button id="logout" class="secondary">Abmelden</button></div><p id="cloudStatus" aria-live="polite"></p></section><div id="privateApp" hidden><header><div class="eyebrow">⚡ DEINE DAILY CHALLENGE<span id="badge" hidden>1</span></div><h1>Nüsse<br>Challenge!</h1><span class="tag">120 Min. Fokus · Bonusnüsse · Freitag frei 😎</span></header><div id="reminder" role="alert" hidden>🔔 Denk daran! Deine 120-Minuten-Challenge wartet auf dich. 🥜</div><button id="notify" class="secondary">🔔 Erinnerungen aktivieren</button><section class="card balance"><div><b>🏆 Dein Nüsse-Konto</b><br><small id="completed"></small></div><strong id="balance">0 🥜</strong></section><section class="card" id="startNotice" hidden style="text-align:center"><h2>🚀 Start am Samstag</h2><p>28. November 2026 · Deine erste Mission wartet!</p></section><section class="card timer"><span class="tag" id="date"></span><div class="goal">DEINE MISSION · 120 MINUTEN</div><div class="clock" id="clock">120:00</div><div class="track" role="progressbar" aria-label="Verbleibende Zeit" aria-valuemin="0" aria-valuemax="7200"><div class="bar" id="bar"></div></div><div id="status" aria-live="polite"></div><div class="controls"><button id="action">Start</button><button id="resetBonus" type="button" hidden>Bonus zurücksetzen</button><button id="adjustStart" type="button" hidden>Start anpassen</button><button id="retroAction" type="button" hidden></button></div><div class="history" id="timerHistory" hidden></div></section><section class="card"><h2 style="margin:0 0 12px;font-size:20px">🚀 Deine Challenge-Reise</h2><table><thead><tr><th>Datum</th><th>Status</th><th>Nüsse</th></tr></thead><tbody id="rows"></tbody></table><button class="secondary" id="more">Weitere Tage anzeigen</button></section><p class="mini">Deine Lernfortschritte werden in deinem persönlichen Konto gespeichert. Der Countdown läuft auch bei geschlossenem Fenster weiter, sofern er nicht pausiert wurde.</p></div></main><dialog id="historyEditor" class="history-editor" aria-labelledby="historyEditTitle">
+#reminder{background:#ffb84f;color:#291635;border-radius:18px;padding:15px;margin:14px 0;font-weight:850}#reminder[hidden],#badge[hidden]{display:none}#badge{display:inline-grid;place-items:center;background:#ef3457;color:white;border-radius:50%;width:26px;height:26px;margin-left:8px;vertical-align:middle}#notify{width:100%;margin:8px 0;font-size:14px}.plan-row td{border-radius:0 0 12px 12px!important;text-align:left!important;padding:8px 12px 14px}.plan-label{font-size:12px;color:#e2d5ff;font-weight:800;margin-bottom:6px}.plan-item{display:flex;align-items:center;gap:8px;margin:6px 0}.plan-item span{color:#d8ff54;font-size:20px}.plan-item input{flex:1;min-width:0;width:100%;padding:9px 10px;border:1px solid #ffffff40;border-radius:9px;background:#211439;color:white;font:16px system-ui}.plan-item input::placeholder{color:#b5a7ce}.plan-add,.plan-delete{box-shadow:none;padding:7px 10px;border-radius:9px;font-size:12px;background:#ffffff17;color:#fff}.plan-delete{font-size:18px;line-height:1}.plan-add{margin-top:5px}.track{border:3px solid #000}.timer[hidden],#startNotice[hidden]{display:none}#privateApp[hidden],#accountInfo[hidden],#loginForm[hidden]{display:none}#loginForm{display:grid;gap:12px}#loginForm input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff55;background:#211439;color:white;font:16px system-ui}#accountInfo{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}#cloudStatus{font-size:13px;color:#d8ff54}.history{margin-top:12px;text-align:left}.history ol{margin:6px 0 0;padding:0;list-style:none}.history li{display:flex;gap:12px;margin:4px 0}.history time{font-variant-numeric:tabular-nums}.history-toggle{background:none;color:inherit;box-shadow:none;padding:4px 0;border-radius:4px;text-align:left;font:inherit;text-decoration:underline}tr[data-history-day]{cursor:pointer}.history-editor{max-width:calc(100% - 2rem);width:24rem;border:0;border-radius:1rem;padding:1.25rem}.history-editor::backdrop{background:#0008}.history-editor input{display:block;margin:.5rem 0 1rem}.history-editor{max-height:90vh}.history-editor fieldset{margin:0 0 .75rem;padding:.55rem;border:1px solid #aaa;border-radius:.5rem}.history-editor #addPause{margin-bottom:.75rem}.history-editor small{display:block}.history-editor #roundEditError{color:#a40000}
+.history-editor menu{display:flex;gap:.5rem;justify-content:flex-end;padding:0;margin-bottom:0}
+</style><main><section class="card" id="account"><h2>🔐 Dein persönliches Konto</h2><p class="mini">Wer deinen Usernamen kennt, kann deine Daten öffnen und ändern. Wähle einen individuellen Fantasienamen.</p><form id="loginForm"><input id="accessCode" placeholder="Dein Username" minlength="3" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit">Los geht’s!</button></form><div id="accountInfo" hidden><span id="accountMail"></span><button id="logout" class="secondary">Abmelden</button></div><p id="cloudStatus" aria-live="polite"></p></section><div id="privateApp" hidden><header><div class="eyebrow">⚡ DEINE DAILY CHALLENGE<span id="badge" hidden>1</span></div><h1>Nüsse<br>Challenge!</h1><span class="tag">120 Min. Fokus · Bonusnüsse · Freitag frei 😎</span></header><div id="reminder" role="alert" hidden>🔔 Denk daran! Deine 120-Minuten-Challenge wartet auf dich. 🥜</div><button id="notify" class="secondary">🔔 Erinnerungen aktivieren</button><section class="card balance"><div><b>🏆 Dein Nüsse-Konto</b><br><small id="completed"></small></div><strong id="balance">0 🥜</strong></section><section class="card" id="startNotice" hidden style="text-align:center"><h2>🚀 Start am Samstag</h2><p>28. November 2026 · Deine erste Mission wartet!</p></section><section class="card timer"><span class="tag" id="date"></span><div class="goal">DEINE MISSION · 120 MINUTEN</div><div class="clock" id="clock">120:00</div><div class="track" role="progressbar" aria-label="Verbleibende Zeit" aria-valuemin="0" aria-valuemax="7200"><div class="bar" id="bar"></div></div><div id="status" aria-live="polite"></div><div class="controls"><button id="action">Start</button><button id="resetBonus" type="button" hidden>Bonus zurücksetzen</button><button id="editToday" type="button" hidden>Lernzeiten bearbeiten</button></div><div class="history" id="timerHistory" hidden></div></section><section class="card"><h2 style="margin:0 0 12px;font-size:20px">🚀 Deine Challenge-Reise</h2><table><thead><tr><th>Datum</th><th>Status</th><th>Nüsse</th></tr></thead><tbody id="rows"></tbody></table><button class="secondary" id="more">Weitere Tage anzeigen</button></section><p class="mini">Deine Lernfortschritte werden in deinem persönlichen Konto gespeichert. Der Countdown läuft auch bei geschlossenem Fenster weiter, sofern er nicht pausiert wurde.</p></div></main><dialog id="historyEditor" class="history-editor" aria-labelledby="historyEditTitle">
   <form id="historyEditForm">
-    <h2 id="historyEditTitle">Zeitstempel bearbeiten</h2>
+    <h2 id="historyEditTitle">Lernzeiten bearbeiten</h2>
     <p id="historyEditEvent"></p>
-    <label for="historyEditTime">Uhrzeit (Schweiz)</label>
+    <label for="historyEditTime">Lernstart (Schweizer Zeit)</label>
     <input id="historyEditTime" type="time" step="1" required>
-    <div id="restartRoundGroup" hidden>
-      <label><input type="checkbox" id="restartRound"> Grundrunde ab dieser Uhrzeit neu beginnen</label>
-      <small>Die bisherige Lernzeit und die bisherigen Zeitstempel dieser Runde werden ersetzt.</small>
-    </div>
-    <div id="retroPauseGroup" hidden>
-      <label for="retroPauseTime">Pausenbeginn (optional)</label>
-      <input id="retroPauseTime" type="time" step="1">
-    </div>
+    <div id="pauseRows"></div>
+    <button id="addPause" type="button">Pause hinzufügen</button>
+    <p id="roundEditError" role="alert" hidden></p>
+    <small>Wenn du die Lernzeiten änderst, verfallen die Bonuszeit und die Bonusnüsse dieses Tages.</small>
     <menu>
       <button id="historyEditCancel" type="button">Abbrechen</button>
       <button type="submit">Speichern</button>
@@ -67,163 +64,160 @@ function historyMarkup(timer,k){
 }
 const historyEditor=$('historyEditor');
 const historyEditTime=$('historyEditTime');
-const retroAction=$('retroAction');
-const adjustStart=$('adjustStart');
+const pauseRows=$('pauseRows');
 const resetBonus=$('resetBonus');
-const retroPauseTime=$('retroPauseTime');
-const restartRound=$('restartRound');
-let retroEdit=null;
+let editingDay=null;
+let editTrigger=null;
+let originalSchedule='';
 function hasBonus(timer){
   return !!(timer?.bonusSince||timer?.bonusMs||timer?.history?.some(event=>event?.kind?.startsWith('bonus')));
 }
-function roundEntries(timer){
-  return historyEntries(timer).filter(({event})=>['start','pause','resume','finish'].includes(event.kind))
-    .sort((a,b)=>a.index-b.index);
-}
-function startAdjustment(timer){
-  if(!timer||hasBonus(timer)||!Array.isArray(timer.history))return null;
-  const firstIndex=timer.history.findIndex(event=>event?.kind==='start');
-  const first=timer.history[firstIndex];
-  if(!Number.isFinite(first?.at))return null;
-  const firstPause=timer.history.find(event=>event?.kind==='pause');
-  const completion=timer.done?retroTransition(timer):null;
-  if(timer.done&&!completion)return null;
-  return {kind:'adjust',start:timer.adjustedStart??(firstPause?first.at:timer.since??first.at),firstIndex,
-    firstPause:firstPause?.at, since:completion?.since??timer.since,
-    left:completion?.left??timer.left,finishIndex:completion?.finishIndex};
-}
-function retroTransition(timer){
-  if(!timer)return {kind:'start'};
-  if(hasBonus(timer))return null;
-  if(!timer.done&&timer.since)return {kind:'pause',since:timer.since,left:timer.left};
-  const entries=roundEntries(timer);
-  const last=entries.at(-1);
-  const lastStart=entries.at(-2)?.event;
-  const since=lastStart?.kind==='start'?timer.adjustedStart??lastStart.at:lastStart?.at;
-  if(!['start','resume'].includes(lastStart?.kind))return null;
-  if(timer.done&&last?.event.kind==='finish'){
-    return {kind:'pause',since,left:last.event.at-since,finishIndex:last.index};
-  }
-  if(!timer.done&&last?.event.kind==='pause'){
-    return {kind:'pause',since,left:timer.left+last.event.at-since,pauseIndex:last.index,pauseAt:last.event.at};
-  }
-  return null;
+function withoutBonus(timer){
+  return {...timer,bonusMs:0,bonusSince:null,
+    history:(timer.history||[]).filter(event=>!event?.kind?.startsWith('bonus'))};
 }
 resetBonus.onclick=()=>{
   const dayKey=key(new Date());
   const timer=data[dayKey];
   if(!hasBonus(timer)||!confirm('Bonus zurücksetzen? Die Bonuszeit und die Bonusnüsse dieses Tages verfallen.'))return;
-  data[dayKey]={...timer,bonusMs:0,bonusSince:null,
-    history:(timer.history||[]).filter(event=>!event?.kind?.startsWith('bonus'))};
+  data[dayKey]=withoutBonus(timer);
   save();
   tick(true);
-  (adjustStart.hidden?$('action'):adjustStart).focus();
+  $('editToday').focus();
 };
-function openTimerCorrection(adjust){
+function schedule(timer){
+  const events=(timer?.history||[]).filter(event=>['start','pause','resume'].includes(event?.kind)&&Number.isFinite(event.at));
+  const first=events.find(event=>event.kind==='start');
+  const start=timer?.adjustedStart??first?.at??timer?.since;
+  const pauses=[];
+  for(const event of events){
+    if(event.kind==='pause')pauses.push({start:event.at});
+    if(event.kind==='resume'&&pauses.length)pauses.at(-1).end=event.at;
+  }
+  return {start,pauses};
+}
+function scheduleSignature({start,pauses}){
+  const seconds=at=>at==null?null:Math.floor(at/1000);
+  return JSON.stringify([seconds(start),pauses.map(pause=>[seconds(pause.start),seconds(pause.end)])]);
+}
+function addPauseRow(pause={}){
+  const row=document.createElement('fieldset');
+  row.innerHTML='<label>Pausenbeginn <input type="time" step="1" data-pause-start required></label>'+
+    '<label>Weitergelernt um <input type="time" step="1" data-pause-end></label>'+
+    '<button type="button">Pause entfernen</button>';
+  const start=row.querySelector('[data-pause-start]');
+  const end=row.querySelector('[data-pause-end]');
+  start.value=pause.start===undefined?'':historyTime.format(pause.start);
+  end.value=pause.end===undefined?'':historyTime.format(pause.end);
+  row.querySelector('button').onclick=()=>{row.remove();showEditError('');$('addPause').focus()};
+  pauseRows.append(row);
+  return start;
+}
+function showEditError(message){
+  $('roundEditError').textContent=message;
+  $('roundEditError').hidden=!message;
+}
+function openSchedule(dayKey,trigger){
   const now=Date.now();
-  const dayKey=key(new Date(now));
-  const transition=adjust?startAdjustment(data[dayKey]):retroTransition(data[dayKey]);
-  if(!eligible(dayKey)||!transition)return;
-  retroEdit={dayKey,now,transition};
-  $('historyEditTitle').textContent=adjust?'Lernstart anpassen':transition.pauseIndex!==undefined?'Pausenbeginn anpassen':transition.kind==='start'?'Countdown rückwirkend starten':'Pause rückwirkend starten';
-  $('historyEditEvent').textContent='';
-  historyEditTime.value=historyTime.format(adjust?transition.start:transition.pauseAt??now);
-  historyEditTime.setCustomValidity('');
-  retroPauseTime.value='';
-  retroPauseTime.setCustomValidity('');
-  $('retroPauseGroup').hidden=transition.kind!=='start';
-  $('restartRoundGroup').hidden=!adjust;
-  restartRound.checked=false;
+  if(!eligible(dayKey)||dayKey>key(new Date(now)))return;
+  editingDay=dayKey;
+  editTrigger=trigger;
+  const current=schedule(data[dayKey]);
+  originalSchedule=scheduleSignature(current);
+  $('historyEditEvent').textContent=fmt(dayKey)+' · Lass bei einer laufenden Pause «Weitergelernt um» leer.';
+  historyEditTime.value=current.start!==undefined?historyTime.format(current.start):
+    dayKey===key(new Date(now))?historyTime.format(now):'';
+  pauseRows.replaceChildren();
+  current.pauses.forEach(addPauseRow);
+  showEditError('');
   historyEditor.showModal();
 }
-retroAction.onclick=()=>openTimerCorrection(false);
-adjustStart.onclick=()=>openTimerCorrection(true);
-function saveRetroEdit(){
-  const {dayKey,now,transition}=retroEdit;
-  const timer=data[dayKey];
-  const adjusting=transition.kind==='adjust';
-  const current=adjusting?startAdjustment(timer):retroTransition(timer);
-  const at=editedTimestamp(transition.start??transition.pauseAt??now,historyEditTime.value);
-  const currentTime=Date.now();
-  if(key(new Date(currentTime))!==dayKey||JSON.stringify(current)!==JSON.stringify(transition)){
-    historyEditor.close();
-    alert('Der Countdown hat sich inzwischen geändert. Öffne die Korrektur erneut.');
-    return;
-  }
-  if(at===undefined||at>currentTime||(transition.kind==='pause'&&(at<transition.since||at>=transition.since+transition.left))){
-    historyEditTime.setCustomValidity(transition.kind==='pause'
-      ? 'Wähle eine Uhrzeit zwischen dem letzten Start und dem Ablauf des Countdowns.'
-      : 'Wähle eine bereits vergangene Uhrzeit am heutigen Tag.');
-    historyEditTime.reportValidity();
-    return;
-  }
-  if(adjusting&&restartRound.checked){
-    const next={left:TOTAL,since:at,done:false};
-    recordTime(next,'start',at);
-    data[dayKey]=next;
-  }else if(adjusting){
-    const left=transition.firstPause===undefined?transition.left:transition.left+at-transition.start;
-    if(at>transition.firstPause||left<=0||left>TOTAL){
-      historyEditTime.setCustomValidity('Dieser Start passt nicht zu den bisherigen Pausen. Wähle eine frühere Uhrzeit oder aktiviere «Grundrunde ab dieser Uhrzeit neu beginnen».');
-      historyEditTime.reportValidity();
-      return;
-    }
-    if(at!==transition.start){
-      const history=timer.history
-        .map((event,index)=>index===transition.firstIndex?{...event,at}:event)
-        .filter((event,index)=>event?.kind!=='startAdjusted'&&index!==transition.finishIndex);
-      const next={...timer,left,since:transition.firstPause===undefined?at:transition.since,
-        done:false,history};
-      delete next.adjustedStart;
-      data[dayKey]=next;
-    }
-  }else if(transition.kind==='start'){
-    const pauseAt=retroPauseTime.value?editedTimestamp(now,retroPauseTime.value):undefined;
-    if(retroPauseTime.value&&(pauseAt===undefined||pauseAt<at||pauseAt>currentTime||pauseAt>=at+TOTAL)){
-      retroPauseTime.setCustomValidity('Wähle einen Pausenbeginn zwischen dem Start und dem Ablauf des Countdowns.');
-      retroPauseTime.reportValidity();
-      return;
-    }
-    const paused=pauseAt!==undefined;
-    const next={left:paused?TOTAL-(pauseAt-at):TOTAL,since:paused?null:at,done:false};
-    recordTime(next,'start',at);
-    if(paused)recordTime(next,'pause',pauseAt);
-    data[dayKey]=next;
-  }else{
-    const history=Array.isArray(timer.history)?timer.history.slice():[];
-    if(transition.finishIndex!==undefined)history.splice(transition.finishIndex,1);
-    if(transition.pauseIndex!==undefined)history.splice(transition.pauseIndex,1);
-    const next={...timer,history,left:transition.left-(at-transition.since),since:null,done:false};
-    recordTime(next,'pause',at);
-    data[dayKey]=next;
-  }
-  save();
-  tick(true);
-  historyEditor.close();
-}
-
-historyEditTime.oninput=()=>{historyEditTime.setCustomValidity('');retroPauseTime.setCustomValidity('')};
-retroPauseTime.oninput=()=>retroPauseTime.setCustomValidity('');
-restartRound.onchange=()=>historyEditTime.setCustomValidity('');
+$('editToday').onclick=event=>openSchedule(key(new Date()),event.currentTarget);
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-edit-round]');
+  if(button)openSchedule(button.dataset.editRound,button);
+});
+$('addPause').onclick=()=>addPauseRow().focus();
 $('historyEditCancel').onclick=()=>historyEditor.close();
+$('historyEditForm').oninput=()=>showEditError('');
 historyEditor.addEventListener('close',()=>{
-  const button=retroEdit?.transition.kind==='adjust'?adjustStart:retroAction;
-  retroEdit=null;
-  (button.hidden?$('action'):button).focus({preventScroll:true});
+  const trigger=editTrigger?.isConnected?editTrigger:document.querySelector('[data-edit-round="'+editingDay+'"]');
+  trigger?.focus({preventScroll:true});
+  editingDay=null;
+  editTrigger=null;
 });
 function editedTimestamp(original,time){
   const seconds=value=>value.split(':').reduce((total,part)=>total*60+Number(part),0);
-  const requested=seconds(time.length===5?time+':00':time);
-  const originalTime=seconds(historyTime.format(original));
-  const candidate=original+(requested-originalTime)*1000;
-  // A clock change can put the first estimate an hour away from the requested time.
+  const requested=seconds(time);
+  const candidate=original+(requested-seconds(historyTime.format(original)))*1000;
   return [candidate,candidate-3600000,candidate+3600000].find(at=>
     historyDay.format(at)===historyDay.format(original)&&seconds(historyTime.format(at))===requested
   );
 }
+function rebuildRound(start,pauses,cutoff,today){
+  const timer={left:TOTAL,since:start,done:false,history:[]};
+  recordTime(timer,'start',start);
+  for(const pause of pauses){
+    const finish=timer.since+timer.left;
+    if(pause.start>=finish)break;
+    timer.left-=pause.start-timer.since;
+    timer.since=null;
+    recordTime(timer,'pause',pause.start);
+    if(pause.end===undefined)break;
+    timer.since=pause.end;
+    recordTime(timer,'resume',pause.end);
+  }
+  if(timer.since!==null){
+    const finish=timer.since+timer.left;
+    if(finish<=cutoff){
+      recordTime(timer,'finish',finish);
+      Object.assign(timer,{left:0,since:null,done:true});
+    }else if(!today){
+      timer.left-=cutoff-timer.since;
+      timer.since=null;
+    }
+  }
+  return timer;
+}
 $('historyEditForm').onsubmit=event=>{
   event.preventDefault();
-  if(retroEdit)saveRetroEdit();
+  if(!editingDay)return;
+  if(originalSchedule!==scheduleSignature(schedule(data[editingDay]))){
+    showEditError('Die Lernzeiten wurden inzwischen geändert. Öffne den Dialog erneut.');
+    return;
+  }
+  const now=Date.now();
+  const today=editingDay===key(new Date(now));
+  const noon=Date.parse(editingDay+'T12:00:00Z');
+  const readTime=value=>value?editedTimestamp(noon,value.length===5?value+':00':value):undefined;
+  const start=readTime(historyEditTime.value);
+  const cutoff=today?now:readTime('23:59:59')+1000;
+  const pauses=Array.from(pauseRows.children,row=>{
+    const from=row.querySelector('[data-pause-start]').value;
+    const to=row.querySelector('[data-pause-end]').value;
+    const end=readTime(to);
+    return {start:readTime(from),end,invalidEnd:!!to&&end===undefined};
+  }).sort((a,b)=>a.start-b.start);
+  if(start===undefined||start>cutoff){
+    showEditError('Wähle eine gültige Startzeit, die bereits vergangen ist.');
+    return;
+  }
+  let earliest=start;
+  for(const pause of pauses){
+    if(pause.start===undefined||pause.start<earliest||pause.start>cutoff||pause.invalidEnd||
+      (pause.end!==undefined&&(pause.end<pause.start||pause.end>cutoff))){
+      showEditError('Pausen müssen nach dem Start liegen und dürfen sich nicht überschneiden. Alle Uhrzeiten müssen bereits vergangen sein.');
+      return;
+    }
+    earliest=pause.end??Infinity;
+  }
+  const normalized=scheduleSignature({start,pauses});
+  if(normalized!==originalSchedule){
+    data[editingDay]=rebuildRound(start,pauses,cutoff,today);
+    save();
+    tick(true);
+  }
+  historyEditor.close();
 };
 function toggleHistory(k){
   const panel=$('history-'+k);
@@ -231,12 +225,9 @@ function toggleHistory(k){
   if(panel.hidden)expandedHistory.add(k);else expandedHistory.delete(k);
   panel.hidden=!expandedHistory.has(k);
   button.setAttribute('aria-expanded',String(!panel.hidden));
-}function bonusCount(r){return Math.max(0,Math.floor((Number(r?.bonusMs)||0)/BONUS))}function bonusRemaining(r){return BONUS-Math.max(0,(Number(r?.bonusMs)||0)%BONUS+(r?.bonusSince?Math.max(0,Date.now()-r.bonusSince):0))%BONUS}function settle(now=Date.now()){const today=key(new Date(now));let changed=false;for(const k of Object.keys(data)){if(k<START){delete data[k];changed=true}}for(const [k,r] of Object.entries(data)){if(!r.done&&remaining(r,now)<=0){recordTime(r,'finish',r.since?r.since+r.left:NaN);r.done=true;r.left=0;r.since=null;changed=true}if(r.done&&r.bonusSince){const end=new Date(k+'T00:00:00');end.setDate(end.getDate()+1);const elapsed=Math.max(0,Math.min(now,end.getTime())-r.bonusSince);const total=(Number(r.bonusMs)||0)+elapsed;recordBonusNuts(r,total);if(k!==today){recordTime(r,'bonusFinish',end.getTime());r.bonusMs=Math.floor(total/BONUS)*BONUS;r.bonusSince=null;changed=true}else if(Math.floor(total/BONUS)>bonusCount(r)){r.bonusMs=total;r.bonusSince=now;changed=true}}if(k<today&&r.done&&!r.bonusSince&&(Number(r.bonusMs)||0)%BONUS){r.bonusMs=bonusCount(r)*BONUS;changed=true}}if(changed)save();return changed}function eligible(k){return k>=START&&day(k).getDay()!==5}const PLANKEY='gofor-study-plan-v1';let plans={};try{plans=JSON.parse(localStorage.getItem(PLANKEY)||'{}')||{}}catch{};const legacyPlans=plans;plans={};function savePlans(){if(window.cloudSave)window.cloudSave()}function fillPlans(){for(const list of document.querySelectorAll('[data-plan-list]')){const k=list.dataset.planList;for(const [i,value] of (plans[k]||[]).entries()){const row=document.createElement('div');row.className='plan-item';const bullet=document.createElement('span');bullet.textContent='•';const input=document.createElement('input');input.type='text';input.placeholder='Lernthema eingeben';input.value=value;input.setAttribute('aria-label','Lernthema '+(i+1)+' am '+fmt(k));input.addEventListener('input',()=>{plans[k][i]=input.value;savePlans()});input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlan(k)}});const del=document.createElement('button');del.type='button';del.className='plan-delete';del.textContent='×';del.setAttribute('aria-label','Lernthema löschen');del.onclick=()=>{plans[k].splice(i,1);savePlans();renderRows()};row.append(bullet,input,del);list.append(row)}}}function addPlan(k){(plans[k]??=[]).push('');savePlans();renderRows();const list=document.querySelector('[data-plan-list="'+k+'"]');const inputs=list.querySelectorAll('input');inputs[inputs.length-1]?.focus()}function renderRows(){const now=key(new Date());let d=day(START),end=day(now>START?now:START);end.setDate(end.getDate()+14+extra);let html='';while(d<=end){let k=key(d);if(d.getDay()!==5){let r=data[k],s=r?.done?(r.bonusSince?'Bonus läuft':'Erledigt'):r?.since?'Läuft':r?'Pausiert':k<now?'Nicht erledigt':k===now?'Heute':'Offen';html+=`<tr class="${r?.done?'done':k===now?'today':''}" ${k<=now?`data-history-day="${k}"`:''}><td>${k<=now?`<button type="button" class="history-toggle" id="history-toggle-${k}" aria-label="Zeitstempel für ${fmt(k)}" aria-controls="history-${k}" aria-expanded="${expandedHistory.has(k)}">${fmt(k)}</button>`:fmt(k)}</td><td>${r?.done?'✓ ':''}${s}</td><td>${r?.done?('+'+(5+bonusCount(r))+' 🥜'+(bonusCount(r)?' <small style="display:block;color:inherit">davon '+bonusCount(r)+' extra</small>':'')):'–'}</td></tr><tr class="plan-row ${r?.done?'done':''}"><td colspan="3">${k<=now?`<div class="history" id="history-${k}" ${expandedHistory.has(k)?'':'hidden'}>${historyMarkup(r,k)}</div>`:''}<div class="plan-label">📚 Lernziele</div><div data-plan-list="${k}"></div><button type="button" class="plan-add" data-plan-add="${k}">＋ Lernthema hinzufügen</button></td></tr>`}d.setDate(d.getDate()+1)}const focused=document.activeElement;const focusList=focused?.closest('[data-plan-list]');const focusKey=focusList?.dataset.planList;const focusIndex=focusList?Array.from(focusList.querySelectorAll('input')).indexOf(focused):-1;const caret=focusIndex>=0?focused.selectionStart:null;$('rows').innerHTML=html;fillPlans();for(const btn of document.querySelectorAll('[data-plan-add]'))btn.onclick=()=>addPlan(btn.dataset.planAdd);if(focusIndex>=0){const next=document.querySelector('[data-plan-list="'+focusKey+'"]')?.querySelectorAll('input')[focusIndex];if(next){next.focus({preventScroll:true});if(caret!==null)next.setSelectionRange(caret,caret)}}let n=Object.entries(data).filter(([k,r])=>eligible(k)&&r.done).length;let b=Object.entries(data).filter(([k,r])=>eligible(k)&&r.done).reduce((sum,[k,r])=>sum+bonusCount(r),0);$('balance').textContent=(n*5+b)+' 🥜';$('completed').textContent=n+' abgeschlossene Tage · '+b+' Extranüsse'}function celebrate(){for(let i=0;i<36;i++){const el=document.createElement('span');el.className='confetti';el.textContent=['🥜','✨','🎉','⭐'][i%4];el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*20)+'px';el.style.setProperty('--drift',(Math.random()*160-80)+'px');el.style.animationDelay=Math.random()*.5+'s';document.body.append(el);setTimeout(()=>el.remove(),3000)}}let lastDay='';function tick(force=false){let changed=settle(),k=key(new Date()),r=data[k],ok=eligible(k),ms=r?.done?bonusRemaining(r):remaining(r),sec=Math.ceil(ms/1000);document.querySelector('.timer').hidden=k<START;$('date').textContent=fmt(k<START?START:k);$('startNotice').hidden=k>=START;$('clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');document.querySelector('.goal').textContent=r?.done?'BONUSMISSION · 30 MINUTEN':'DEINE MISSION · 120 MINUTEN';$('bar').style.width=ms/(r?.done?BONUS:TOTAL)*100+'%';$('bar').parentElement.setAttribute('aria-valuemax',r?.done?1800:7200);$('bar').parentElement.setAttribute('aria-valuenow',sec);$('action').disabled=!ok;$('action').textContent=r?.done?(r.bonusSince?'Ⅱ Bonus pausieren':r.bonusMs%BONUS?'▶ Bonus fortsetzen':'🥜 Extranuss sammeln'):r?.since?'Ⅱ Pause':r?'▶ Weiter geht’s!':'⚡ Let’s go!';document.querySelector('.timer').classList.toggle('paused',!!r&&(!r.done&&!r.since||r.done&&!r.bonusSince&&!!(r.bonusMs%BONUS)));document.querySelector('.timer').classList.toggle('finished',!!r?.done);if(changed&&r?.done)celebrate();$('status').textContent=!ok?(k<START?'Die Challenge startet am 28. November.':'Heute ist dein freier Freitag.') :r?.done?('🏆 5 Nüsse sicher! · '+bonusCount(r)+' Extranüsse'+(r.bonusSince?' · Weiter so!':' · Jede weitere volle halbe Stunde bringt 1 Nuss. Restzeit verfällt um Mitternacht.')):r?.since?'Du bist dran – jede Minute zählt! 🔥':r?'Kurze Pause. Du packst das!':'Hol dir deine 5 Nüsse!';if(force||changed||lastDay!==k){
-  const retro=ok?retroTransition(r):null;
+}function bonusCount(r){return Math.max(0,Math.floor((Number(r?.bonusMs)||0)/BONUS))}function bonusRemaining(r){return BONUS-Math.max(0,(Number(r?.bonusMs)||0)%BONUS+(r?.bonusSince?Math.max(0,Date.now()-r.bonusSince):0))%BONUS}function settle(now=Date.now()){const today=key(new Date(now));let changed=false;for(const k of Object.keys(data)){if(k<START){delete data[k];changed=true}}for(const [k,r] of Object.entries(data)){if(!r.done&&remaining(r,now)<=0){recordTime(r,'finish',r.since?r.since+r.left:NaN);r.done=true;r.left=0;r.since=null;changed=true}if(r.done&&r.bonusSince){const end=new Date(k+'T00:00:00');end.setDate(end.getDate()+1);const elapsed=Math.max(0,Math.min(now,end.getTime())-r.bonusSince);const total=(Number(r.bonusMs)||0)+elapsed;recordBonusNuts(r,total);if(k!==today){recordTime(r,'bonusFinish',end.getTime());r.bonusMs=Math.floor(total/BONUS)*BONUS;r.bonusSince=null;changed=true}else if(Math.floor(total/BONUS)>bonusCount(r)){r.bonusMs=total;r.bonusSince=now;changed=true}}if(k<today&&r.done&&!r.bonusSince&&(Number(r.bonusMs)||0)%BONUS){r.bonusMs=bonusCount(r)*BONUS;changed=true}}if(changed)save();return changed}function eligible(k){return k>=START&&day(k).getDay()!==5}const PLANKEY='gofor-study-plan-v1';let plans={};try{plans=JSON.parse(localStorage.getItem(PLANKEY)||'{}')||{}}catch{};const legacyPlans=plans;plans={};function savePlans(){if(window.cloudSave)window.cloudSave()}function fillPlans(){for(const list of document.querySelectorAll('[data-plan-list]')){const k=list.dataset.planList;for(const [i,value] of (plans[k]||[]).entries()){const row=document.createElement('div');row.className='plan-item';const bullet=document.createElement('span');bullet.textContent='•';const input=document.createElement('input');input.type='text';input.placeholder='Lernthema eingeben';input.value=value;input.setAttribute('aria-label','Lernthema '+(i+1)+' am '+fmt(k));input.addEventListener('input',()=>{plans[k][i]=input.value;savePlans()});input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlan(k)}});const del=document.createElement('button');del.type='button';del.className='plan-delete';del.textContent='×';del.setAttribute('aria-label','Lernthema löschen');del.onclick=()=>{plans[k].splice(i,1);savePlans();renderRows()};row.append(bullet,input,del);list.append(row)}}}function addPlan(k){(plans[k]??=[]).push('');savePlans();renderRows();const list=document.querySelector('[data-plan-list="'+k+'"]');const inputs=list.querySelectorAll('input');inputs[inputs.length-1]?.focus()}function renderRows(){const now=key(new Date());let d=day(START),end=day(now>START?now:START);end.setDate(end.getDate()+14+extra);let html='';while(d<=end){let k=key(d);if(d.getDay()!==5){let r=data[k],s=r?.done?(r.bonusSince?'Bonus läuft':'Erledigt'):r?.since?'Läuft':r?'Pausiert':k<now?'Nicht erledigt':k===now?'Heute':'Offen';html+=`<tr class="${r?.done?'done':k===now?'today':''}" ${k<=now?`data-history-day="${k}"`:''}><td>${k<=now?`<button type="button" class="history-toggle" id="history-toggle-${k}" aria-label="Zeitstempel für ${fmt(k)}" aria-controls="history-${k}" aria-expanded="${expandedHistory.has(k)}">${fmt(k)}</button>`:fmt(k)}</td><td>${r?.done?'✓ ':''}${s}</td><td>${r?.done?('+'+(5+bonusCount(r))+' 🥜'+(bonusCount(r)?' <small style="display:block;color:inherit">davon '+bonusCount(r)+' extra</small>':'')):'–'}</td></tr><tr class="plan-row ${r?.done?'done':''}"><td colspan="3">${k<=now?`<div class="history" id="history-${k}" ${expandedHistory.has(k)?'':'hidden'}>${historyMarkup(r,k)}<button type="button" data-edit-round="${k}">Lernzeiten bearbeiten</button></div>`:''}<div class="plan-label">📚 Lernziele</div><div data-plan-list="${k}"></div><button type="button" class="plan-add" data-plan-add="${k}">＋ Lernthema hinzufügen</button></td></tr>`}d.setDate(d.getDate()+1)}const focused=document.activeElement;const focusList=focused?.closest('[data-plan-list]');const focusKey=focusList?.dataset.planList;const focusIndex=focusList?Array.from(focusList.querySelectorAll('input')).indexOf(focused):-1;const caret=focusIndex>=0?focused.selectionStart:null;$('rows').innerHTML=html;fillPlans();for(const btn of document.querySelectorAll('[data-plan-add]'))btn.onclick=()=>addPlan(btn.dataset.planAdd);if(focusIndex>=0){const next=document.querySelector('[data-plan-list="'+focusKey+'"]')?.querySelectorAll('input')[focusIndex];if(next){next.focus({preventScroll:true});if(caret!==null)next.setSelectionRange(caret,caret)}}let n=Object.entries(data).filter(([k,r])=>eligible(k)&&r.done).length;let b=Object.entries(data).filter(([k,r])=>eligible(k)&&r.done).reduce((sum,[k,r])=>sum+bonusCount(r),0);$('balance').textContent=(n*5+b)+' 🥜';$('completed').textContent=n+' abgeschlossene Tage · '+b+' Extranüsse'}function celebrate(){for(let i=0;i<36;i++){const el=document.createElement('span');el.className='confetti';el.textContent=['🥜','✨','🎉','⭐'][i%4];el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*20)+'px';el.style.setProperty('--drift',(Math.random()*160-80)+'px');el.style.animationDelay=Math.random()*.5+'s';document.body.append(el);setTimeout(()=>el.remove(),3000)}}let lastDay='';function tick(force=false){let changed=settle(),k=key(new Date()),r=data[k],ok=eligible(k),ms=r?.done?bonusRemaining(r):remaining(r),sec=Math.ceil(ms/1000);document.querySelector('.timer').hidden=k<START;$('date').textContent=fmt(k<START?START:k);$('startNotice').hidden=k>=START;$('clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');document.querySelector('.goal').textContent=r?.done?'BONUSMISSION · 30 MINUTEN':'DEINE MISSION · 120 MINUTEN';$('bar').style.width=ms/(r?.done?BONUS:TOTAL)*100+'%';$('bar').parentElement.setAttribute('aria-valuemax',r?.done?1800:7200);$('bar').parentElement.setAttribute('aria-valuenow',sec);$('action').disabled=!ok;$('action').textContent=r?.done?(r.bonusSince?'Ⅱ Bonus pausieren':r.bonusMs%BONUS?'▶ Bonus fortsetzen':'🥜 Extranuss sammeln'):r?.since?'Ⅱ Pause':r?'▶ Weiter geht’s!':'⚡ Let’s go!';document.querySelector('.timer').classList.toggle('paused',!!r&&(!r.done&&!r.since||r.done&&!r.bonusSince&&!!(r.bonusMs%BONUS)));document.querySelector('.timer').classList.toggle('finished',!!r?.done);if(changed&&r?.done)celebrate();$('status').textContent=!ok?(k<START?'Die Challenge startet am 28. November.':'Heute ist dein freier Freitag.') :r?.done?('🏆 5 Nüsse sicher! · '+bonusCount(r)+' Extranüsse'+(r.bonusSince?' · Weiter so!':' · Jede weitere volle halbe Stunde bringt 1 Nuss. Restzeit verfällt um Mitternacht.')):r?.since?'Du bist dran – jede Minute zählt! 🔥':r?'Kurze Pause. Du packst das!':'Hol dir deine 5 Nüsse!';if(force||changed||lastDay!==k){
   resetBonus.hidden=!ok||!hasBonus(r);
-  adjustStart.hidden=!ok||!startAdjustment(r);
-  retroAction.hidden=!retro;
-  retroAction.textContent=retro?.kind==='start'?'Start nachtragen':retro?.pauseIndex!==undefined?'Pause anpassen':'Pause nachtragen';
+  $('editToday').hidden=!ok;
   $('timerHistory').hidden=!r?.history?.length;
   $('timerHistory').innerHTML=r?.history?.length?historyMarkup(r,k):'';
   renderRows();
