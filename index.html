@@ -19,12 +19,11 @@
 .editor-content h3{margin:0;font-size:1rem}
 .editor-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(6rem,9rem);align-items:center;gap:.75rem;
   padding:.65rem .75rem;border:1px solid #d9c7f1;border-radius:.75rem;background:#f1eafa;font-weight:750}
-.history-editor input[type=time]{
+.history-editor input[data-clock]{
   display:block;-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-width:0;
   min-height:44px;margin:0;padding:.45rem .55rem;border:1px solid #cebfdf;border-radius:.5rem;
-  background:#fff;color:#261a3a;font:inherit;font-size:16px;text-align:start;
+  background:#fff;color:#261a3a;font:inherit;font-size:16px;text-align:start;font-variant-numeric:tabular-nums;
 }
-.history-editor input[type=time]::-webkit-date-and-time-value{text-align:start}
 .editor-pauses{margin-top:1.25rem}
 .editor-pauses p,.editor-bonus{margin:.3rem 0 .7rem;color:#655577;font-size:.875rem}
 .editor-pause{
@@ -52,13 +51,14 @@
 </style><main><section class="card" id="account"><h2>🔐 Dein persönliches Konto</h2><p class="mini">Wer deinen Usernamen kennt, kann deine Daten öffnen und ändern. Wähle einen individuellen Fantasienamen.</p><form id="loginForm"><input id="accessCode" placeholder="Dein Username" minlength="3" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit">Los geht’s!</button></form><div id="accountInfo" hidden><span id="accountMail"></span><button id="logout" class="secondary">Abmelden</button></div><p id="cloudStatus" aria-live="polite"></p></section><div id="privateApp" hidden><header><div class="eyebrow">⚡ DEINE DAILY CHALLENGE<span id="badge" hidden>1</span></div><h1>Nüsse<br>Challenge!</h1><span class="tag">120 Min. Fokus · Bonusnüsse · Freitag frei 😎</span></header><div id="reminder" role="alert" hidden>🔔 Denk daran! Deine 120-Minuten-Challenge wartet auf dich. 🥜</div><button id="notify" class="secondary">🔔 Erinnerungen aktivieren</button><section class="card balance"><div><b>🏆 Dein Nüsse-Konto</b><br><small id="completed"></small></div><strong id="balance">0 🥜</strong></section><section class="card" id="startNotice" hidden style="text-align:center"><h2>🚀 Start am Samstag</h2><p>28. November 2026 · Deine erste Mission wartet!</p></section><section class="card timer"><span class="tag" id="date"></span><div class="goal">DEINE MISSION · 120 MINUTEN</div><div class="clock" id="clock">120:00</div><div class="track" role="progressbar" aria-label="Verbleibende Zeit" aria-valuemin="0" aria-valuemax="7200"><div class="bar" id="bar"></div></div><div id="status" aria-live="polite"></div><div class="controls"><button id="action">Start</button><button id="resetBonus" type="button" hidden>Bonus zurücksetzen</button><button id="editToday" type="button" hidden>Lernzeiten bearbeiten</button></div><div class="history" id="timerHistory" hidden></div></section><section class="card"><h2 style="margin:0 0 12px;font-size:20px">🚀 Deine Challenge-Reise</h2><table><thead><tr><th>Datum</th><th>Status</th><th>Nüsse</th></tr></thead><tbody id="rows"></tbody></table><button class="secondary" id="more">Weitere Tage anzeigen</button></section><p class="mini">Deine Lernfortschritte werden in deinem persönlichen Konto gespeichert. Der Countdown läuft auch bei geschlossenem Fenster weiter, sofern er nicht pausiert wurde.</p></div></main><dialog id="historyEditor" class="history-editor" aria-labelledby="historyEditTitle">
   <form id="historyEditForm">
     <div class="editor-header">
-      <h2 id="historyEditTitle">Lernzeiten bearbeiten</h2>
+      <h2 id="historyEditTitle" tabindex="-1" autofocus>Lernzeiten bearbeiten</h2>
       <p id="historyEditEvent"></p>
     </div>
     <div class="editor-content">
       <label class="editor-start">Lernstart
-        <input id="historyEditTime" type="time" step="1" required>
+        <input id="historyEditTime" type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off" data-clock required aria-describedby="clockHint">
       </label>
+      <p id="clockHint" class="editor-bonus">Uhrzeit eintippen, zum Beispiel 1859 für 18:59.</p>
       <section class="editor-pauses" aria-labelledby="pauseHeading">
         <h3 id="pauseHeading">Pausen</h3>
         <p id="pauseHint" hidden>Wenn du noch pausierst, lass das Ende leer.</p>
@@ -168,13 +168,13 @@ function addPauseRow(pause={}){
   const row=document.createElement('fieldset');
   row.className='editor-pause';
   row.innerHTML='<legend></legend><div class="editor-pause-fields">'+
-    '<label>Beginn <input type="time" step="1" data-pause-start required></label>'+
-    '<label>Ende <input type="time" step="1" data-pause-end aria-describedby="pauseHint"></label></div>'+
+    '<label>Beginn <input type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off" data-clock data-pause-start required aria-describedby="clockHint"></label>'+
+    '<label>Ende <input type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off" data-clock data-pause-end aria-describedby="clockHint pauseHint"></label></div>'+
     '<button type="button" class="editor-remove">Entfernen</button>';
   const start=row.querySelector('[data-pause-start]');
   const end=row.querySelector('[data-pause-end]');
-  start.value=pause.start===undefined?'':historyTime.format(pause.start);
-  end.value=pause.end===undefined?'':historyTime.format(pause.end);
+  fillClock(start,pause.start);
+  fillClock(end,pause.end);
   row.querySelector('button').onclick=()=>{
     const next=row.nextElementSibling?.querySelector('[data-pause-start]');
     row.remove();
@@ -198,14 +198,17 @@ function openSchedule(dayKey,trigger){
   originalSchedule=scheduleSignature(current);
   $('historyEditEvent').textContent=fmt(dayKey)+' · Schweizer Zeit';
   $('bonusEditNote').hidden=!hasBonus(data[dayKey]);
-  historyEditTime.value=current.start!==undefined?historyTime.format(current.start):
-    dayKey===key(new Date(now))?historyTime.format(now):'';
+  fillClock(historyEditTime,current.start);
+  if(current.start===undefined&&dayKey===key(new Date(now))){
+    historyEditTime.value=historyTime.format(now).slice(0,5);
+  }
   pauseRows.replaceChildren();
   current.pauses.forEach(addPauseRow);
   numberPauses();
   showEditError('');
   const content=historyEditor.querySelector('.editor-content');
   historyEditor.showModal();
+  $('historyEditTitle').focus({preventScroll:true});
   content.scrollTop=0;
 }
 $('editToday').onclick=event=>openSchedule(key(new Date()),event.currentTarget);
@@ -225,6 +228,27 @@ historyEditor.addEventListener('close',()=>{
   trigger?.focus({preventScroll:true});
   editingDay=null;
   editTrigger=null;
+});
+function clockText(value){
+  const match=value.trim().match(/^(\d{1,2}):?(\d{2})$/);
+  if(!match||Number(match[1])>23||Number(match[2])>59)return undefined;
+  return match[1].padStart(2,'0')+':'+match[2];
+}
+function fillClock(field,at){
+  field.value=Number.isFinite(at)?historyTime.format(at).slice(0,5):'';
+  field.dataset.originalAt=Number.isFinite(at)?String(at):'';
+}
+function readClock(field,noon){
+  const time=clockText(field.value);
+  if(!time)return undefined;
+  const originalAt=field.dataset.originalAt;
+  if(originalAt&&historyTime.format(Number(originalAt)).slice(0,5)===time)return Number(originalAt);
+  return editedTimestamp(noon,time+':00');
+}
+$('historyEditForm').addEventListener('focusout',event=>{
+  if(!event.target.matches('[data-clock]'))return;
+  const time=clockText(event.target.value);
+  if(time)event.target.value=time;
 });
 function editedTimestamp(original,time){
   const seconds=value=>value.split(':').reduce((total,part)=>total*60+Number(part),0);
@@ -270,16 +294,16 @@ $('historyEditForm').onsubmit=event=>{
   const today=editingDay===key(new Date(now));
   const noon=Date.parse(editingDay+'T12:00:00Z');
   const readTime=value=>value?editedTimestamp(noon,value.length===5?value+':00':value):undefined;
-  const start=readTime(historyEditTime.value);
+  const start=readClock(historyEditTime,noon);
   const cutoff=today?now:readTime('23:59:59')+1000;
   const pauses=Array.from(pauseRows.children,row=>{
-    const from=row.querySelector('[data-pause-start]').value;
-    const to=row.querySelector('[data-pause-end]').value;
-    const end=readTime(to);
-    return {start:readTime(from),end,invalidEnd:!!to&&end===undefined};
+    const from=row.querySelector('[data-pause-start]');
+    const to=row.querySelector('[data-pause-end]');
+    const end=readClock(to,noon);
+    return {start:readClock(from,noon),end,invalidEnd:!!to.value.trim()&&end===undefined};
   }).sort((a,b)=>a.start-b.start);
   if(start===undefined||start>cutoff){
-    showEditError('Wähle eine gültige Startzeit, die bereits vergangen ist.');
+    showEditError('Gib eine gültige Startzeit ein, zum Beispiel 1859 für 18:59. Sie darf nicht in der Zukunft liegen.');
     return;
   }
   let earliest=start;
