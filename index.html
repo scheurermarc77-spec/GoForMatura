@@ -17,27 +17,24 @@
 .editor-header p{margin:.25rem 0 0;color:#655577;font-size:.9rem}
 .editor-content{overflow:auto;overscroll-behavior:contain}
 .editor-content h3{margin:0;font-size:1rem}
-.editor-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(6rem,9rem);align-items:center;gap:.75rem;
-  padding:.65rem .75rem;border:1px solid #d9c7f1;border-radius:.75rem;background:#f1eafa;font-weight:750}
 .history-editor input[data-clock]{
   display:block;-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-width:0;
   min-height:44px;margin:0;padding:.45rem .55rem;border:1px solid #cebfdf;border-radius:.5rem;
   background:#fff;color:#261a3a;font:inherit;font-size:16px;text-align:start;font-variant-numeric:tabular-nums;
 }
-.editor-pauses{margin-top:1.25rem}
-.editor-pauses p,.editor-bonus{margin:.3rem 0 .7rem;color:#655577;font-size:.875rem}
-.editor-pause{
+.editor-bonus{margin:.3rem 0 .7rem;color:#655577;font-size:.875rem}
+.editor-block{
   min-width:0;margin:0 0 .65rem;padding:.6rem .7rem .7rem;border:1px solid #e8dff5;border-radius:.75rem;background:#fff;
 }
-.editor-pause legend{padding:0 .25rem;color:#655577;font-size:.82rem;font-weight:750}
-.editor-pause-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-.editor-pause-fields label{display:grid;gap:.25rem;min-width:0;font-size:.85rem;font-weight:650}
+.editor-block legend{padding:0 .25rem;color:#655577;font-size:.82rem;font-weight:750}
+.editor-block-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.editor-block-fields label{display:grid;gap:.25rem;min-width:0;font-size:.85rem;font-weight:650}
 .history-editor button{
   min-height:44px;border:1px solid transparent;border-radius:.6rem;padding:.45rem .75rem;
   box-shadow:none;background:transparent;color:#4d2a77;font-size:.9rem;font-weight:750;
 }
 .history-editor .editor-remove{display:block;margin:.2rem 0 -.45rem auto;padding-inline:.35rem}
-.history-editor #addPause{width:100%;border:1px dashed #ad94ce;background:#f9f5ff}
+.history-editor #addLearningBlock{width:100%;border:1px dashed #ad94ce;background:#f9f5ff}
 .history-editor #roundEditError{margin:.75rem 0 0;padding:.65rem;border-radius:.5rem;background:#fbe6ea;color:#8a2032;font-size:.875rem}
 .editor-bonus{margin:.75rem 0 0}
 .editor-actions{
@@ -55,16 +52,10 @@
       <p id="historyEditEvent"></p>
     </div>
     <div class="editor-content">
-      <label class="editor-start">Lernstart
-        <input id="historyEditTime" type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off" data-clock required aria-describedby="clockHint">
-      </label>
-      <p id="clockHint" class="editor-bonus">Uhrzeit eintippen, zum Beispiel 1859 für 18:59.</p>
-      <section class="editor-pauses" aria-labelledby="pauseHeading">
-        <h3 id="pauseHeading">Pausen</h3>
-        <p id="pauseHint" hidden>Wenn du noch pausierst, lass das Ende leer.</p>
-        <div id="pauseRows"></div>
-        <button id="addPause" type="button">＋ Pause hinzufügen</button>
-      </section>
+      <p id="clockHint" class="editor-bonus">Gib Beginn und Ende jedes Lernblocks ein, zum Beispiel 1400 und 1410.</p>
+      <div id="learningRows"></div>
+      <button id="addLearningBlock" type="button">＋ Lernblock hinzufügen</button>
+      <p id="openBlockHint" class="editor-bonus" hidden>Läuft der letzte Lernblock noch? Lass sein Ende leer.</p>
       <p id="roundEditError" role="alert" hidden></p>
       <p class="editor-bonus" id="bonusEditNote" hidden>Beim Ändern der Lernzeiten verfallen Bonuszeit und Bonusnüsse dieses Tages.</p>
     </div>
@@ -77,9 +68,9 @@
 <script>
 const START='2026-11-28', TOTAL=7200000, BONUS=1800000, KEY='nuesse-challenge-v1';let data={};try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{};const legacyTimers=data;data={};let extra=0;const $=id=>document.getElementById(id);function key(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function day(k){return new Date(k+'T12:00:00')}function fmt(k){return day(k).toLocaleDateString('de-CH',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})}function save(){if(window.cloudSave)window.cloudSave()}function remaining(r,now=Date.now()){return r?Math.max(0,r.left-(r.since?Math.max(0,now-r.since):0)):TOTAL}
 const historyLabels=new Map([
-  ['startAdjusted','Lernstart angepasst'],['start','Countdown gestartet'],['pause','Pause gestartet'],['resume','Countdown fortgesetzt'],
-  ['finish','Countdown beendet'],['bonusStart','Bonus gestartet'],['bonusPause','Bonuspause gestartet'],
-  ['bonusResume','Bonus fortgesetzt'],['bonusEarned','Extranuss gesammelt'],['bonusFinish','Bonus um Mitternacht beendet']
+  ['startAdjusted','Lernstart angepasst'],['start','Lernen gestartet'],['pause','Lernen beendet'],['resume','Lernen gestartet'],
+  ['finish','Lernziel erreicht'],['bonusStart','Bonus gestartet'],['bonusPause','Bonuslernen beendet'],
+  ['bonusResume','Bonuslernen gestartet'],['bonusEarned','Extranuss gesammelt'],['bonusFinish','Bonus um Mitternacht beendet']
 ]);
 const expandedHistory=new Set();
 const historyTime=new Intl.DateTimeFormat('de-CH',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Europe/Zurich'});
@@ -119,8 +110,7 @@ function historyMarkup(timer,k){
   return '<div class="plan-label">Zeitstempel</div><ol>'+items.join('')+'</ol>';
 }
 const historyEditor=$('historyEditor');
-const historyEditTime=$('historyEditTime');
-const pauseRows=$('pauseRows');
+const learningRows=$('learningRows');
 const resetBonus=$('resetBonus');
 let editingDay=null;
 let editTrigger=null;
@@ -142,47 +132,58 @@ resetBonus.onclick=()=>{
   $('editToday').focus();
 };
 function schedule(timer){
-  const events=(timer?.history||[]).filter(event=>['start','pause','resume'].includes(event?.kind)&&Number.isFinite(event.at));
-  const first=events.find(event=>event.kind==='start');
-  const start=timer?.adjustedStart??first?.at??timer?.since;
-  const pauses=[];
+  const blocks=[];
+  const events=timer?.history||[];
   for(const event of events){
-    if(event.kind==='pause')pauses.push({start:event.at});
-    if(event.kind==='resume'&&pauses.length)pauses.at(-1).end=event.at;
+    if(!Number.isFinite(event?.at))continue;
+    if(event.kind==='start'||event.kind==='resume'){
+      const start=event.kind==='start'?timer.adjustedStart??event.at:event.at;
+      blocks.push({start});
+    }else if(event.kind==='pause'&&blocks.length){
+      blocks.at(-1).end=event.at;
+    }
   }
-  return {start,pauses};
+  if(!blocks.length&&Number.isFinite(timer?.since))blocks.push({start:timer.since});
+  const last=blocks.at(-1);
+  const finish=events.find(event=>event?.kind==='finish')?.at;
+  if(last&&last.end===undefined&&Number.isFinite(finish)&&finish>=last.start){
+    last.end=finish;
+  }
+  return blocks;
 }
-function scheduleSignature({start,pauses}){
-  const seconds=at=>at==null?null:Math.floor(at/1000);
-  return JSON.stringify([seconds(start),pauses.map(pause=>[seconds(pause.start),seconds(pause.end)])]);
+function scheduleSignature(blocks){
+  return JSON.stringify(blocks.map(({start,end})=>[
+    Math.floor(start/1000),end==null?null:Math.floor(end/1000)
+  ]));
 }
-function numberPauses(){
-  $('pauseHint').hidden=!pauseRows.children.length;
-  Array.from(pauseRows.children).forEach((row,index)=>{
-    const name='Pause '+(index+1);
+function numberBlocks(){
+  Array.from(learningRows.children).forEach((row,index)=>{
+    const name='Lernblock '+(index+1);
     row.querySelector('legend').textContent=name;
-    row.querySelector('button').setAttribute('aria-label',name+' entfernen');
+    const remove=row.querySelector('button');
+    remove.setAttribute('aria-label',name+' entfernen');
+    remove.hidden=learningRows.children.length===1;
   });
 }
-function addPauseRow(pause={}){
+function addLearningBlock(block={}){
   const row=document.createElement('fieldset');
-  row.className='editor-pause';
-  row.innerHTML='<legend></legend><div class="editor-pause-fields">'+
-    '<label>Beginn <input type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off" data-clock data-pause-start required aria-describedby="clockHint"></label>'+
-    '<label>Ende <input type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off" data-clock data-pause-end aria-describedby="clockHint pauseHint"></label></div>'+
+  row.className='editor-block';
+  row.innerHTML='<legend></legend><div class="editor-block-fields">'+
+    '<label>Beginn <input type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off" data-clock data-block-start required aria-describedby="clockHint"></label>'+
+    '<label>Ende <input type="text" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off" data-clock data-block-end aria-describedby="clockHint"></label></div>'+
     '<button type="button" class="editor-remove">Entfernen</button>';
-  const start=row.querySelector('[data-pause-start]');
-  const end=row.querySelector('[data-pause-end]');
-  fillClock(start,pause.start);
-  fillClock(end,pause.end);
+  const start=row.querySelector('[data-block-start]');
+  const end=row.querySelector('[data-block-end]');
+  fillClock(start,block.start);
+  fillClock(end,block.end);
   row.querySelector('button').onclick=()=>{
-    const next=row.nextElementSibling?.querySelector('[data-pause-start]');
+    const next=row.nextElementSibling?.querySelector('[data-block-start]');
     row.remove();
-    numberPauses();
+    numberBlocks();
     showEditError('');
-    (next??$('addPause')).focus();
+    (next??$('addLearningBlock')).focus();
   };
-  pauseRows.append(row);
+  learningRows.append(row);
   return start;
 }
 function showEditError(message){
@@ -198,13 +199,11 @@ function openSchedule(dayKey,trigger){
   originalSchedule=scheduleSignature(current);
   $('historyEditEvent').textContent=fmt(dayKey)+' · Schweizer Zeit';
   $('bonusEditNote').hidden=!hasBonus(data[dayKey]);
-  fillClock(historyEditTime,current.start);
-  if(current.start===undefined&&dayKey===key(new Date(now))){
-    historyEditTime.value=historyTime.format(now).slice(0,5);
-  }
-  pauseRows.replaceChildren();
-  current.pauses.forEach(addPauseRow);
-  numberPauses();
+  $('openBlockHint').hidden=dayKey!==key(new Date(now));
+  learningRows.replaceChildren();
+  if(current.length)current.forEach(addLearningBlock);
+  else addLearningBlock();
+  numberBlocks();
   showEditError('');
   const content=historyEditor.querySelector('.editor-content');
   historyEditor.showModal();
@@ -216,9 +215,9 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('[data-edit-round]');
   if(button)openSchedule(button.dataset.editRound,button);
 });
-$('addPause').onclick=()=>{
-  const start=addPauseRow();
-  numberPauses();
+$('addLearningBlock').onclick=()=>{
+  const start=addLearningBlock();
+  numberBlocks();
   start.focus();
 };
 $('historyEditCancel').onclick=()=>historyEditor.close();
@@ -258,28 +257,26 @@ function editedTimestamp(original,time){
     historyDay.format(at)===historyDay.format(original)&&seconds(historyTime.format(at))===requested
   );
 }
-function rebuildRound(start,pauses,cutoff,today){
-  const timer={left:TOTAL,since:start,done:false,history:[]};
-  recordTime(timer,'start',start);
-  for(const pause of pauses){
-    const finish=timer.since+timer.left;
-    if(pause.start>=finish)break;
-    timer.left-=pause.start-timer.since;
-    timer.since=null;
-    recordTime(timer,'pause',pause.start);
-    if(pause.end===undefined)break;
-    timer.since=pause.end;
-    recordTime(timer,'resume',pause.end);
-  }
-  if(timer.since!==null){
-    const finish=timer.since+timer.left;
-    if(finish<=cutoff){
-      recordTime(timer,'finish',finish);
-      Object.assign(timer,{left:0,since:null,done:true});
-    }else if(!today){
-      timer.left-=cutoff-timer.since;
-      timer.since=null;
+function rebuildRound(blocks,now){
+  const timer={left:TOTAL,since:null,done:false,history:[]};
+  let finish;
+  blocks.forEach(({start,end},index)=>{
+    recordTime(timer,index===0?'start':'resume',start);
+    const duration=(end??now)-start;
+    if(finish===undefined&&duration>=timer.left)finish=start+timer.left;
+    if(end!==undefined){
+      recordTime(timer,'pause',end);
+    }else if(finish!==undefined&&finish<start){
+      recordTime(timer,'pause',now);
+    }else if(finish===undefined){
+      timer.since=start;
+      return;
     }
+    timer.left=Math.max(0,timer.left-duration);
+  });
+  if(finish!==undefined){
+    recordTime(timer,'finish',finish);
+    timer.done=true;
   }
   return timer;
 }
@@ -293,31 +290,27 @@ $('historyEditForm').onsubmit=event=>{
   const now=Date.now();
   const today=editingDay===key(new Date(now));
   const noon=Date.parse(editingDay+'T12:00:00Z');
-  const readTime=value=>value?editedTimestamp(noon,value.length===5?value+':00':value):undefined;
-  const start=readClock(historyEditTime,noon);
-  const cutoff=today?now:readTime('23:59:59')+1000;
-  const pauses=Array.from(pauseRows.children,row=>{
-    const from=row.querySelector('[data-pause-start]');
-    const to=row.querySelector('[data-pause-end]');
+  const blocks=Array.from(learningRows.children,row=>{
+    const from=row.querySelector('[data-block-start]');
+    const to=row.querySelector('[data-block-end]');
     const end=readClock(to,noon);
     return {start:readClock(from,noon),end,invalidEnd:!!to.value.trim()&&end===undefined};
   }).sort((a,b)=>a.start-b.start);
-  if(start===undefined||start>cutoff){
-    showEditError('Gib eine gültige Startzeit ein, zum Beispiel 1859 für 18:59. Sie darf nicht in der Zukunft liegen.');
-    return;
-  }
-  let earliest=start;
-  for(const pause of pauses){
-    if(pause.start===undefined||pause.start<earliest||pause.start>cutoff||pause.invalidEnd||
-      (pause.end!==undefined&&(pause.end<pause.start||pause.end>cutoff))){
-      showEditError('Pausen müssen nach dem Start liegen und dürfen sich nicht überschneiden. Alle Uhrzeiten müssen bereits vergangen sein.');
+  let earliest=-Infinity;
+  for(const block of blocks){
+    if(block.start===undefined||block.start>now||block.invalidEnd||
+      (block.end===undefined&&!today)||(block.end!==undefined&&(block.end<=block.start||block.end>now))){
+      showEditError('Gib für jeden Lernblock einen gültigen Beginn und ein späteres Ende ein. Nur beim laufenden Lernblock von heute darf das Ende leer bleiben.');
       return;
     }
-    earliest=pause.end??Infinity;
+    if(block.start<earliest){
+      showEditError('Lernblöcke dürfen sich nicht überschneiden.');
+      return;
+    }
+    earliest=block.end??Infinity;
   }
-  const normalized=scheduleSignature({start,pauses});
-  if(normalized!==originalSchedule){
-    data[editingDay]=rebuildRound(start,pauses,cutoff,today);
+  if(scheduleSignature(blocks)!==originalSchedule){
+    data[editingDay]=rebuildRound(blocks,now);
     save();
     tick(true);
   }
@@ -329,7 +322,7 @@ function toggleHistory(k){
   if(panel.hidden)expandedHistory.add(k);else expandedHistory.delete(k);
   panel.hidden=!expandedHistory.has(k);
   button.setAttribute('aria-expanded',String(!panel.hidden));
-}function bonusCount(r){return Math.max(0,Math.floor((Number(r?.bonusMs)||0)/BONUS))}function bonusRemaining(r){return BONUS-Math.max(0,(Number(r?.bonusMs)||0)%BONUS+(r?.bonusSince?Math.max(0,Date.now()-r.bonusSince):0))%BONUS}function settle(now=Date.now()){const today=key(new Date(now));let changed=false;for(const k of Object.keys(data)){if(k<START){delete data[k];changed=true}}for(const [k,r] of Object.entries(data)){if(!r.done&&remaining(r,now)<=0){recordTime(r,'finish',r.since?r.since+r.left:NaN);r.done=true;r.left=0;r.since=null;changed=true}if(r.done&&r.bonusSince){const end=new Date(k+'T00:00:00');end.setDate(end.getDate()+1);const elapsed=Math.max(0,Math.min(now,end.getTime())-r.bonusSince);const total=(Number(r.bonusMs)||0)+elapsed;recordBonusNuts(r,total);if(k!==today){recordTime(r,'bonusFinish',end.getTime());r.bonusMs=Math.floor(total/BONUS)*BONUS;r.bonusSince=null;changed=true}else if(Math.floor(total/BONUS)>bonusCount(r)){r.bonusMs=total;r.bonusSince=now;changed=true}}if(k<today&&r.done&&!r.bonusSince&&(Number(r.bonusMs)||0)%BONUS){r.bonusMs=bonusCount(r)*BONUS;changed=true}}if(changed)save();return changed}function eligible(k){return k>=START&&day(k).getDay()!==5}const PLANKEY='gofor-study-plan-v1';let plans={};try{plans=JSON.parse(localStorage.getItem(PLANKEY)||'{}')||{}}catch{};const legacyPlans=plans;plans={};function savePlans(){if(window.cloudSave)window.cloudSave()}function fillPlans(){for(const list of document.querySelectorAll('[data-plan-list]')){const k=list.dataset.planList;for(const [i,value] of (plans[k]||[]).entries()){const row=document.createElement('div');row.className='plan-item';const bullet=document.createElement('span');bullet.textContent='•';const input=document.createElement('input');input.type='text';input.placeholder='Lernthema eingeben';input.value=value;input.setAttribute('aria-label','Lernthema '+(i+1)+' am '+fmt(k));input.addEventListener('input',()=>{plans[k][i]=input.value;savePlans()});input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlan(k)}});const del=document.createElement('button');del.type='button';del.className='plan-delete';del.textContent='×';del.setAttribute('aria-label','Lernthema löschen');del.onclick=()=>{plans[k].splice(i,1);savePlans();renderRows()};row.append(bullet,input,del);list.append(row)}}}function addPlan(k){(plans[k]??=[]).push('');savePlans();renderRows();const list=document.querySelector('[data-plan-list="'+k+'"]');const inputs=list.querySelectorAll('input');inputs[inputs.length-1]?.focus()}function renderRows(){const now=key(new Date());let d=day(START),end=day(now>START?now:START);end.setDate(end.getDate()+14+extra);let html='';while(d<=end){let k=key(d);if(d.getDay()!==5){let r=data[k],s=r?.done?(r.bonusSince?'Bonus läuft':'Erledigt'):r?.since?'Läuft':r?'Pausiert':k<now?'Nicht erledigt':k===now?'Heute':'Offen';html+=`<tr class="${r?.done?'done':k===now?'today':''}" ${k<=now?`data-history-day="${k}"`:''}><td>${k<=now?`<button type="button" class="history-toggle" id="history-toggle-${k}" aria-label="Zeitstempel für ${fmt(k)}" aria-controls="history-${k}" aria-expanded="${expandedHistory.has(k)}">${fmt(k)}</button>`:fmt(k)}</td><td>${r?.done?'✓ ':''}${s}</td><td>${r?.done?('+'+(5+bonusCount(r))+' 🥜'+(bonusCount(r)?' <small style="display:block;color:inherit">davon '+bonusCount(r)+' extra</small>':'')):'–'}</td></tr><tr class="plan-row ${r?.done?'done':''}"><td colspan="3">${k<=now?`<div class="history" id="history-${k}" ${expandedHistory.has(k)?'':'hidden'}>${historyMarkup(r,k)}<button type="button" data-edit-round="${k}">Lernzeiten bearbeiten</button></div>`:''}<div class="plan-label">📚 Lernziele</div><div data-plan-list="${k}"></div><button type="button" class="plan-add" data-plan-add="${k}">＋ Lernthema hinzufügen</button></td></tr>`}d.setDate(d.getDate()+1)}const focused=document.activeElement;const focusList=focused?.closest('[data-plan-list]');const focusKey=focusList?.dataset.planList;const focusIndex=focusList?Array.from(focusList.querySelectorAll('input')).indexOf(focused):-1;const caret=focusIndex>=0?focused.selectionStart:null;$('rows').innerHTML=html;fillPlans();for(const btn of document.querySelectorAll('[data-plan-add]'))btn.onclick=()=>addPlan(btn.dataset.planAdd);if(focusIndex>=0){const next=document.querySelector('[data-plan-list="'+focusKey+'"]')?.querySelectorAll('input')[focusIndex];if(next){next.focus({preventScroll:true});if(caret!==null)next.setSelectionRange(caret,caret)}}let n=Object.entries(data).filter(([k,r])=>eligible(k)&&r.done).length;let b=Object.entries(data).filter(([k,r])=>eligible(k)&&r.done).reduce((sum,[k,r])=>sum+bonusCount(r),0);$('balance').textContent=(n*5+b)+' 🥜';$('completed').textContent=n+' abgeschlossene Tage · '+b+' Extranüsse'}function celebrate(){for(let i=0;i<36;i++){const el=document.createElement('span');el.className='confetti';el.textContent=['🥜','✨','🎉','⭐'][i%4];el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*20)+'px';el.style.setProperty('--drift',(Math.random()*160-80)+'px');el.style.animationDelay=Math.random()*.5+'s';document.body.append(el);setTimeout(()=>el.remove(),3000)}}let lastDay='';function tick(force=false){let changed=settle(),k=key(new Date()),r=data[k],ok=eligible(k),ms=r?.done?bonusRemaining(r):remaining(r),sec=Math.ceil(ms/1000);document.querySelector('.timer').hidden=k<START;$('date').textContent=fmt(k<START?START:k);$('startNotice').hidden=k>=START;$('clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');document.querySelector('.goal').textContent=r?.done?'BONUSMISSION · 30 MINUTEN':'DEINE MISSION · 120 MINUTEN';$('bar').style.width=ms/(r?.done?BONUS:TOTAL)*100+'%';$('bar').parentElement.setAttribute('aria-valuemax',r?.done?1800:7200);$('bar').parentElement.setAttribute('aria-valuenow',sec);$('action').disabled=!ok;$('action').textContent=r?.done?(r.bonusSince?'Ⅱ Bonus pausieren':r.bonusMs%BONUS?'▶ Bonus fortsetzen':'🥜 Extranuss sammeln'):r?.since?'Ⅱ Pause':r?'▶ Weiter geht’s!':'⚡ Let’s go!';document.querySelector('.timer').classList.toggle('paused',!!r&&(!r.done&&!r.since||r.done&&!r.bonusSince&&!!(r.bonusMs%BONUS)));document.querySelector('.timer').classList.toggle('finished',!!r?.done);if(changed&&r?.done)celebrate();$('status').textContent=!ok?(k<START?'Die Challenge startet am 28. November.':'Heute ist dein freier Freitag.') :r?.done?('🏆 5 Nüsse sicher! · '+bonusCount(r)+' Extranüsse'+(r.bonusSince?' · Weiter so!':' · Jede weitere volle halbe Stunde bringt 1 Nuss. Restzeit verfällt um Mitternacht.')):r?.since?'Du bist dran – jede Minute zählt! 🔥':r?'Kurze Pause. Du packst das!':'Hol dir deine 5 Nüsse!';if(force||changed||lastDay!==k){
+}function bonusCount(r){return Math.max(0,Math.floor((Number(r?.bonusMs)||0)/BONUS))}function bonusRemaining(r){return BONUS-Math.max(0,(Number(r?.bonusMs)||0)%BONUS+(r?.bonusSince?Math.max(0,Date.now()-r.bonusSince):0))%BONUS}function settle(now=Date.now()){const today=key(new Date(now));let changed=false;for(const k of Object.keys(data)){if(k<START){delete data[k];changed=true}}for(const [k,r] of Object.entries(data)){if(!r.done&&remaining(r,now)<=0){recordTime(r,'finish',r.since?r.since+r.left:NaN);r.done=true;r.left=0;r.since=null;changed=true}if(r.done&&r.bonusSince){const end=new Date(k+'T00:00:00');end.setDate(end.getDate()+1);const elapsed=Math.max(0,Math.min(now,end.getTime())-r.bonusSince);const total=(Number(r.bonusMs)||0)+elapsed;recordBonusNuts(r,total);if(k!==today){recordTime(r,'bonusFinish',end.getTime());r.bonusMs=Math.floor(total/BONUS)*BONUS;r.bonusSince=null;changed=true}else if(Math.floor(total/BONUS)>bonusCount(r)){r.bonusMs=total;r.bonusSince=now;changed=true}}if(k<today&&r.done&&!r.bonusSince&&(Number(r.bonusMs)||0)%BONUS){r.bonusMs=bonusCount(r)*BONUS;changed=true}}if(changed)save();return changed}function eligible(k){return k>=START&&day(k).getDay()!==5}const PLANKEY='gofor-study-plan-v1';let plans={};try{plans=JSON.parse(localStorage.getItem(PLANKEY)||'{}')||{}}catch{};const legacyPlans=plans;plans={};function savePlans(){if(window.cloudSave)window.cloudSave()}function fillPlans(){for(const list of document.querySelectorAll('[data-plan-list]')){const k=list.dataset.planList;for(const [i,value] of (plans[k]||[]).entries()){const row=document.createElement('div');row.className='plan-item';const bullet=document.createElement('span');bullet.textContent='•';const input=document.createElement('input');input.type='text';input.placeholder='Lernthema eingeben';input.value=value;input.setAttribute('aria-label','Lernthema '+(i+1)+' am '+fmt(k));input.addEventListener('input',()=>{plans[k][i]=input.value;savePlans()});input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPlan(k)}});const del=document.createElement('button');del.type='button';del.className='plan-delete';del.textContent='×';del.setAttribute('aria-label','Lernthema löschen');del.onclick=()=>{plans[k].splice(i,1);savePlans();renderRows()};row.append(bullet,input,del);list.append(row)}}}function addPlan(k){(plans[k]??=[]).push('');savePlans();renderRows();const list=document.querySelector('[data-plan-list="'+k+'"]');const inputs=list.querySelectorAll('input');inputs[inputs.length-1]?.focus()}function renderRows(){const now=key(new Date());let d=day(START),end=day(now>START?now:START);end.setDate(end.getDate()+14+extra);let html='';while(d<=end){let k=key(d);if(d.getDay()!==5){let r=data[k],s=r?.done?(r.bonusSince?'Bonus läuft':'Erledigt'):r?.since?'Läuft':r?'Lernen unterbrochen':k<now?'Nicht erledigt':k===now?'Heute':'Offen';html+=`<tr class="${r?.done?'done':k===now?'today':''}" ${k<=now?`data-history-day="${k}"`:''}><td>${k<=now?`<button type="button" class="history-toggle" id="history-toggle-${k}" aria-label="Zeitstempel für ${fmt(k)}" aria-controls="history-${k}" aria-expanded="${expandedHistory.has(k)}">${fmt(k)}</button>`:fmt(k)}</td><td>${r?.done?'✓ ':''}${s}</td><td>${r?.done?('+'+(5+bonusCount(r))+' 🥜'+(bonusCount(r)?' <small style="display:block;color:inherit">davon '+bonusCount(r)+' extra</small>':'')):'–'}</td></tr><tr class="plan-row ${r?.done?'done':''}"><td colspan="3">${k<=now?`<div class="history" id="history-${k}" ${expandedHistory.has(k)?'':'hidden'}>${historyMarkup(r,k)}<button type="button" data-edit-round="${k}">Lernzeiten bearbeiten</button></div>`:''}<div class="plan-label">📚 Lernziele</div><div data-plan-list="${k}"></div><button type="button" class="plan-add" data-plan-add="${k}">＋ Lernthema hinzufügen</button></td></tr>`}d.setDate(d.getDate()+1)}const focused=document.activeElement;const focusList=focused?.closest('[data-plan-list]');const focusKey=focusList?.dataset.planList;const focusIndex=focusList?Array.from(focusList.querySelectorAll('input')).indexOf(focused):-1;const caret=focusIndex>=0?focused.selectionStart:null;$('rows').innerHTML=html;fillPlans();for(const btn of document.querySelectorAll('[data-plan-add]'))btn.onclick=()=>addPlan(btn.dataset.planAdd);if(focusIndex>=0){const next=document.querySelector('[data-plan-list="'+focusKey+'"]')?.querySelectorAll('input')[focusIndex];if(next){next.focus({preventScroll:true});if(caret!==null)next.setSelectionRange(caret,caret)}}let n=Object.entries(data).filter(([k,r])=>eligible(k)&&r.done).length;let b=Object.entries(data).filter(([k,r])=>eligible(k)&&r.done).reduce((sum,[k,r])=>sum+bonusCount(r),0);$('balance').textContent=(n*5+b)+' 🥜';$('completed').textContent=n+' abgeschlossene Tage · '+b+' Extranüsse'}function celebrate(){for(let i=0;i<36;i++){const el=document.createElement('span');el.className='confetti';el.textContent=['🥜','✨','🎉','⭐'][i%4];el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*20)+'px';el.style.setProperty('--drift',(Math.random()*160-80)+'px');el.style.animationDelay=Math.random()*.5+'s';document.body.append(el);setTimeout(()=>el.remove(),3000)}}let lastDay='';function tick(force=false){let changed=settle(),k=key(new Date()),r=data[k],ok=eligible(k),ms=r?.done?bonusRemaining(r):remaining(r),sec=Math.ceil(ms/1000);document.querySelector('.timer').hidden=k<START;$('date').textContent=fmt(k<START?START:k);$('startNotice').hidden=k>=START;$('clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');document.querySelector('.goal').textContent=r?.done?'BONUSMISSION · 30 MINUTEN':'DEINE MISSION · 120 MINUTEN';$('bar').style.width=ms/(r?.done?BONUS:TOTAL)*100+'%';$('bar').parentElement.setAttribute('aria-valuemax',r?.done?1800:7200);$('bar').parentElement.setAttribute('aria-valuenow',sec);$('action').disabled=!ok;$('action').textContent=r?.done?(r.bonusSince?'■ Bonuslernen beenden':r.bonusMs%BONUS?'▶ Bonus fortsetzen':'🥜 Extranuss sammeln'):r?.since?'■ Lernen beenden':r?'▶ Lernen starten':'▶ Lernen starten';document.querySelector('.timer').classList.toggle('paused',!!r&&(!r.done&&!r.since||r.done&&!r.bonusSince&&!!(r.bonusMs%BONUS)));document.querySelector('.timer').classList.toggle('finished',!!r?.done);if(changed&&r?.done)celebrate();$('status').textContent=!ok?(k<START?'Die Challenge startet am 28. November.':'Heute ist dein freier Freitag.') :r?.done?('🏆 5 Nüsse sicher! · '+bonusCount(r)+' Extranüsse'+(r.bonusSince?' · Weiter so!':' · Jede weitere volle halbe Stunde bringt 1 Nuss. Restzeit verfällt um Mitternacht.')):r?.since?'Du bist dran – jede Minute zählt! 🔥':r?'Bereit für den nächsten Lernblock?':'Hol dir deine 5 Nüsse!';if(force||changed||lastDay!==k){
   resetBonus.hidden=!ok||!hasBonus(r);
   $('editToday').hidden=!ok;
   $('timerHistory').hidden=!r?.history?.length;
